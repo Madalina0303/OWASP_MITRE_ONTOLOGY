@@ -1,0 +1,2106 @@
+@prefix atlas: <http://example.org/mitre_atlas#> .
+@prefix common: <https://example.org/common-ai-security-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://example.org/mitre-to-common-semantic-final-v8> a owl:Ontology ;
+    rdfs:comment "Conservative semantic normalization of MITRE ATLAS 2026.08 techniques/sub-techniques over the five common dimensions. Mappings are based on technique semantics; no direct OWASP-to-MITRE match assertions are encoded.",
+        "Calibrated MITRE ATLAS semantic annotation for ontology-based cross-framework matching. The manual OWASP-MITRE table is used only as a validation benchmark; no direct framework-to-framework match assertions are encoded."@en,
+        "Migration from legacy MITRE ATLAS annotations to the independently sourced 188-term common vocabulary. All semantic assertions use existing vocabulary concepts in the correct dimension. Non-identical legacy terms were mapped to closest available concepts; approximations are documented in the accompanying CSV. No OWASP-MITRE direct matching assertions are encoded."@en ;
+    owl:imports <http://example.org/mitre_atlas>,
+        <https://example.org/common-ai-security-ontology> .
+
+atlas:AML_T0000 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Generate,
+        common:Share,
+        common:Train ;
+    common:hasContext common:Deployment ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:ExternalResource,
+        common:Resource .
+
+atlas:AML_T0000_000 a atlas:Technique ;
+    common:hasAction common:Acquire ;
+    common:hasContext common:Deployment ;
+    common:hasTarget common:ExternalResource .
+
+atlas:AML_T0000_001 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Share ;
+    common:hasTarget common:ExternalResource,
+        common:Resource .
+
+atlas:AML_T0000_002 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover ;
+    common:hasContext common:QueryAccess ;
+    common:hasTarget common:AISystem,
+        common:ExternalResource,
+        common:Function,
+        common:Resource .
+
+atlas:AML_T0001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover ;
+    common:hasTarget common:AIModel,
+        common:ExternalResource .
+
+atlas:AML_T0002 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Execute,
+        common:Generate,
+        common:Train ;
+    common:hasContext common:Deployment,
+        common:UserInteraction ;
+    common:hasTarget common:AIComponent,
+        common:AIModel,
+        common:Account,
+        common:Data,
+        common:ExternalResource,
+        common:Resource,
+        common:User .
+
+atlas:AML_T0002_000 a atlas:Technique ;
+    common:hasAction common:Acquire ;
+    common:hasContext common:Deployment ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:Data .
+
+atlas:AML_T0002_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Train ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:Data .
+
+atlas:AML_T0002_002 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Execute ;
+    common:hasContext common:Agentic,
+        common:Deployment ;
+    common:hasEffect common:UnauthorizedUse ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Configuration,
+        common:Credential,
+        common:Data,
+        common:Prompt,
+        common:SystemPrompt,
+        common:Tool .
+
+atlas:AML_T0003 a atlas:Technique ;
+    common:hasAction common:Collect,
+        common:Discover ;
+    common:hasContext common:UserInteraction ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:Data,
+        common:ExternalResource .
+
+atlas:AML_T0004 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Generate,
+        common:Invoke ;
+    common:hasContext common:Deployment ;
+    common:hasTarget common:AISystem,
+        common:Resource .
+
+atlas:AML_T0005 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Generate,
+        common:Infer,
+        common:Train ;
+    common:hasContext common:QueryAccess,
+        common:Runtime ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Function .
+
+atlas:AML_T0005_000 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Collect,
+        common:Train ;
+    common:hasTarget common:AIModel,
+        common:Data .
+
+atlas:AML_T0005_001 a atlas:Technique ;
+    common:hasAction common:Extract,
+        common:Infer,
+        common:Train ;
+    common:hasContext common:BlackBox,
+        common:QueryAccess ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:PrivacyCompromise,
+        common:Reconnaissance ;
+    common:hasTarget common:AIModel .
+
+atlas:AML_T0005_002 a atlas:Technique ;
+    common:hasAction common:Train ;
+    common:hasTarget common:AIModel .
+
+atlas:AML_T0006 a atlas:Technique ;
+    common:hasAction common:Collect,
+        common:Discover ;
+    common:hasContext common:Agentic,
+        common:Direct,
+        common:RAG ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIAgent,
+        common:AISystem,
+        common:Tool .
+
+atlas:AML_T0007 a atlas:Technique ;
+    common:hasAction common:Collect,
+        common:Discover,
+        common:Execute,
+        common:Exfiltrate,
+        common:Overload,
+        common:Train ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Resource .
+
+atlas:AML_T0008 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Orchestrate,
+        common:Overload ;
+    common:hasTarget common:AIComponent .
+
+atlas:AML_T0008_000 a atlas:Technique ;
+    common:hasAction common:Acquire ;
+    common:hasContext common:Development .
+
+atlas:AML_T0008_001 a atlas:Technique ;
+    common:hasAction common:Acquire .
+
+atlas:AML_T0008_002 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Poison,
+        common:Share ;
+    common:hasTarget common:Data .
+
+atlas:AML_T0008_003 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Overload ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Tool .
+
+atlas:AML_T0008_004 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Generate ;
+    common:hasTarget common:AIComponent .
+
+atlas:AML_T0008_005 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Exfiltrate,
+        common:Generate,
+        common:Infer ;
+    common:hasContext common:QueryAccess,
+        common:Runtime ;
+    common:hasObjective common:PermissionGrant ;
+    common:hasTarget common:AIComponent,
+        common:AIModel,
+        common:AISystem,
+        common:Account,
+        common:Function .
+
+atlas:AML_T0010 a atlas:Technique ;
+    common:hasAction common:Acquire ;
+    common:hasContext common:SupplyChain ;
+    common:hasEffect common:UnauthorizedUse ;
+    common:hasObjective common:PermissionGrant ;
+    common:hasTarget common:Resource .
+
+atlas:AML_T0010_000 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Manipulate,
+        common:Overload ;
+    common:hasContext common:SupplyChain ;
+    common:hasTarget common:AIModel,
+        common:Resource .
+
+atlas:AML_T0010_001 a atlas:Technique ;
+    common:hasAction common:Infer,
+        common:Share ;
+    common:hasContext common:GenerativeAI,
+        common:Runtime,
+        common:SupplyChain ;
+    common:hasTarget common:AIModel,
+        common:Resource,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0010_002 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Manipulate,
+        common:Poison,
+        common:Train ;
+    common:hasContext common:Deployment,
+        common:SupplyChain ;
+    common:hasTarget common:Data,
+        common:Resource,
+        common:TrainingData .
+
+atlas:AML_T0010_003 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute ;
+    common:hasContext common:FineTune ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Model .
+
+atlas:AML_T0010_004 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Manipulate ;
+    common:hasContext common:Deployment,
+        common:Development,
+        common:SupplyChain ;
+    common:hasTarget common:AIModel,
+        common:Resource,
+        common:User .
+
+atlas:AML_T0010_005 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Exfiltrate,
+        common:Invoke,
+        common:Manipulate,
+        common:Share ;
+    common:hasContext common:Agentic,
+        common:SupplyChain ;
+    common:hasEffect common:UnauthorizedUse ;
+    common:hasObjective common:GoalHijacking,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIAgent,
+        common:Data,
+        common:ModelOutput,
+        common:Resource,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0011 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Infer ;
+    common:hasContext common:Runtime,
+        common:SupplyChain ;
+    common:hasTarget common:AIModel,
+        common:Resource,
+        common:User .
+
+atlas:AML_T0011_000 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Exploit,
+        common:Infer,
+        common:Manipulate ;
+    common:hasContext common:Runtime,
+        common:SupplyChain ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:ModelOutput,
+        common:Prompt,
+        common:Resource,
+        common:User .
+
+atlas:AML_T0011_001 a atlas:Technique ;
+    common:hasContext common:SupplyChain ;
+    common:hasTarget common:Resource,
+        common:User .
+
+atlas:AML_T0011_002 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Invoke,
+        common:Poison ;
+    common:hasContext common:Agentic,
+        common:SupplyChain ;
+    common:hasTarget common:AIAgent,
+        common:ModelOutput,
+        common:Resource,
+        common:Tool .
+
+atlas:AML_T0011_003 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Exploit ;
+    common:hasContext common:Agentic,
+        common:UserInteraction ;
+    common:hasObjective common:PermissionGrant ;
+    common:hasTarget common:AIAgent,
+        common:AISystem,
+        common:ExternalResource,
+        common:User .
+
+atlas:AML_T0012 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover ;
+    common:hasContext common:Development,
+        common:QueryAccess ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:Account,
+        common:Credential,
+        common:Function,
+        common:User .
+
+atlas:AML_T0013 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Generate,
+        common:Invoke ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:ModelOutput .
+
+atlas:AML_T0014 a atlas:Technique ;
+    common:hasAction common:Discover ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:ModelOutput .
+
+atlas:AML_T0015 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Evade,
+        common:Generate ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:IncorrectOutput ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:Data .
+
+atlas:AML_T0016 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Manipulate ;
+    common:hasTarget common:Tool .
+
+atlas:AML_T0016_000 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover ;
+    common:hasTarget common:Tool .
+
+atlas:AML_T0016_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Manipulate ;
+    common:hasTarget common:Tool .
+
+atlas:AML_T0016_002 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Evade,
+        common:Generate,
+        common:Jailbreak ;
+    common:hasContext common:FineTune,
+        common:GenerativeAI ;
+    common:hasTarget common:AIComponent,
+        common:AIModel,
+        common:AISystem,
+        common:ExternalResource,
+        common:ModelOutput,
+        common:Tool .
+
+atlas:AML_T0016_003 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Exploit,
+        common:Manipulate ;
+    common:hasContext common:Development ;
+    common:hasTarget common:Input,
+        common:Resource .
+
+atlas:AML_T0016_004 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Execute,
+        common:Infer ;
+    common:hasContext common:Agentic,
+        common:QueryAccess,
+        common:Runtime ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Credential,
+        common:Data,
+        common:ExternalResource,
+        common:Function,
+        common:Resource,
+        common:Tool .
+
+atlas:AML_T0017 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Execute,
+        common:Exploit,
+        common:Generate,
+        common:Manipulate ;
+    common:hasContext common:Agentic,
+        common:Deployment,
+        common:Development,
+        common:UserInteraction ;
+    common:hasTarget common:AIAgent,
+        common:ExternalResource .
+
+atlas:AML_T0017_000 a atlas:Technique ;
+    common:hasTarget common:AIModel,
+        common:ExternalResource .
+
+atlas:AML_T0017_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Execute,
+        common:Exploit,
+        common:Generate,
+        common:Infer,
+        common:Manipulate ;
+    common:hasContext common:Agentic,
+        common:Development ;
+    common:hasTarget common:AIAgent,
+        common:ModelOutput .
+
+atlas:AML_T0017_002 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Generate,
+        common:Manipulate ;
+    common:hasContext common:Agentic,
+        common:Development,
+        common:QueryAccess ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Data,
+        common:ExternalResource,
+        common:Function,
+        common:Input,
+        common:Resource,
+        common:Tool .
+
+atlas:AML_T0018 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Manipulate,
+        common:Poison ;
+    common:hasContext common:Deployment ;
+    common:hasEffect common:IncorrectOutput,
+        common:MisalignedAction ;
+    common:hasObjective common:GoalHijacking,
+        common:LateralMovement,
+        common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:Input,
+        common:Model,
+        common:Prompt .
+
+atlas:AML_T0018_000 a atlas:Technique ;
+    common:hasAction common:Manipulate,
+        common:Poison ;
+    common:hasContext common:FineTune,
+        common:GenerativeAI ;
+    common:hasEffect common:DataContamination ;
+    common:hasObjective common:IntegrityViolation ;
+    common:hasTarget common:AIModel,
+        common:TrainingData .
+
+atlas:AML_T0018_001 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Inject,
+        common:Manipulate ;
+    common:hasObjective common:IntegrityViolation,
+        common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:Input .
+
+atlas:AML_T0018_002 a atlas:Technique ;
+    common:hasAction common:Manipulate ;
+    common:hasContext common:GenerativeAI ;
+    common:hasEffect common:DataContamination ;
+    common:hasObjective common:IntegrityViolation ;
+    common:hasTarget common:AIModel,
+        common:Model .
+
+atlas:AML_T0018_003 a atlas:Technique ;
+    common:hasAction common:Infer,
+        common:Inject,
+        common:Invoke,
+        common:Manipulate ;
+    common:hasContext common:Runtime ;
+    common:hasObjective common:GoalHijacking,
+        common:LateralMovement ;
+    common:hasTarget common:AIModel,
+        common:Model,
+        common:ModelOutput,
+        common:Prompt,
+        common:Tool .
+
+atlas:AML_T0020 a atlas:Technique ;
+    common:hasAction common:Poison ;
+    common:hasContext common:Training ;
+    common:hasEffect common:DataContamination,
+        common:IncorrectOutput ;
+    common:hasObjective common:IntegrityViolation ;
+    common:hasTarget common:TrainingData .
+
+atlas:AML_T0021 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Generate,
+        common:Impersonate ;
+    common:hasObjective common:PermissionGrant ;
+    common:hasTarget common:Account .
+
+atlas:AML_T0024 a atlas:Technique ;
+    common:hasAction common:Exfiltrate ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:SensitiveData .
+
+atlas:AML_T0024_000 a atlas:Technique ;
+    common:hasAction common:Infer ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:DataExposure ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:TrainingData .
+
+atlas:AML_T0024_001 a atlas:Technique ;
+    common:hasAction common:Reconstruct ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:DataExposure ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:SensitiveData,
+        common:TrainingData .
+
+atlas:AML_T0024_002 a atlas:Technique ;
+    common:hasAction common:Extract ;
+    common:hasContext common:BlackBox ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:Reconnaissance,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIModel .
+
+atlas:AML_T0025 a atlas:Technique ;
+    common:hasAction common:Exfiltrate ;
+    common:hasContext common:RAG,
+        common:Runtime ;
+    common:hasEffect common:DataExposure,
+        common:InformationDisclosure ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:Embedding,
+        common:SensitiveData .
+
+atlas:AML_T0029 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Invoke,
+        common:Overload ;
+    common:hasContext common:QueryAccess ;
+    common:hasEffect common:PerformanceDegradation ;
+    common:hasObjective common:AvailabilityViolation ;
+    common:hasTarget common:AISystem,
+        common:Input .
+
+atlas:AML_T0031 a atlas:Technique ;
+    common:hasEffect common:PerformanceDegradation ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Input .
+
+atlas:AML_T0034 a atlas:Technique ;
+    common:hasAction common:Invoke,
+        common:Manipulate ;
+    common:hasContext common:Agentic,
+        common:GenerativeAI,
+        common:MultiTurn,
+        common:QueryAccess ;
+    common:hasEffect common:PerformanceDegradation ;
+    common:hasObjective common:AvailabilityViolation,
+        common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:AISystem,
+        common:Function,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0034_000 a atlas:Technique ;
+    common:hasAction common:Exploit,
+        common:Generate,
+        common:Invoke ;
+    common:hasObjective common:AvailabilityViolation ;
+    common:hasTarget common:AIModel,
+        common:Input,
+        common:User .
+
+atlas:AML_T0034_001 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Invoke ;
+    common:hasContext common:GenerativeAI ;
+    common:hasTarget common:AIModel,
+        common:Input,
+        common:ModelOutput,
+        common:Prompt .
+
+atlas:AML_T0034_002 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Inject,
+        common:Invoke,
+        common:Poison ;
+    common:hasContext common:Agentic,
+        common:QueryAccess ;
+    common:hasObjective common:AvailabilityViolation ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Data,
+        common:Function,
+        common:Prompt,
+        common:Tool .
+
+atlas:AML_T0035 a atlas:Technique ;
+    common:hasAction common:Collect ;
+    common:hasContext common:Development ;
+    common:hasEffect common:DataExposure ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:Model .
+
+atlas:AML_T0036 a atlas:Technique ;
+    common:hasAction common:Acquire ;
+    common:hasContext common:Deployment ;
+    common:hasTarget common:Data,
+        common:Resource,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0037 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Exfiltrate ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:Data,
+        common:SensitiveData .
+
+atlas:AML_T0040 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Evade,
+        common:Generate,
+        common:Infer,
+        common:Train ;
+    common:hasContext common:QueryAccess,
+        common:Runtime ;
+    common:hasObjective common:MisuseViolation,
+        common:PermissionGrant,
+        common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:AISystem,
+        common:Data,
+        common:Function .
+
+atlas:AML_T0041 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Collect,
+        common:Exploit,
+        common:Manipulate ;
+    common:hasTarget common:AIModel,
+        common:Data .
+
+atlas:AML_T0042 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Infer,
+        common:Invoke ;
+    common:hasContext common:QueryAccess,
+        common:Runtime ;
+    common:hasTarget common:AIModel,
+        common:Function .
+
+atlas:AML_T0043 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Generate,
+        common:Infer,
+        common:Invoke ;
+    common:hasContext common:BlackBox,
+        common:ModelControl,
+        common:QueryAccess,
+        common:Runtime ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Function,
+        common:Input .
+
+atlas:AML_T0043_000 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Train ;
+    common:hasContext common:ModelControl ;
+    common:hasTarget common:AIModel .
+
+atlas:AML_T0043_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Infer ;
+    common:hasContext common:BlackBox,
+        common:ModelControl,
+        common:QueryAccess,
+        common:Runtime ;
+    common:hasTarget common:AIModel,
+        common:Function .
+
+atlas:AML_T0043_002 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Generate,
+        common:Infer,
+        common:Train ;
+    common:hasContext common:BlackBox,
+        common:ModelControl,
+        common:QueryAccess,
+        common:Runtime,
+        common:Training ;
+    common:hasTarget common:AIModel,
+        common:Function .
+
+atlas:AML_T0043_003 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Manipulate ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Input .
+
+atlas:AML_T0043_004 a atlas:Technique ;
+    common:hasAction common:Infer,
+        common:Poison ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:IncorrectOutput ;
+    common:hasObjective common:IntegrityViolation ;
+    common:hasTarget common:Input .
+
+atlas:AML_T0044 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Exfiltrate,
+        common:Generate ;
+    common:hasContext common:ModelControl ;
+    common:hasObjective common:Reconnaissance,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIModel,
+        common:Data .
+
+atlas:AML_T0046 a atlas:Technique ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:Data .
+
+atlas:AML_T0047 a atlas:Technique ;
+    common:hasAction common:Acquire ;
+    common:hasObjective common:PermissionGrant ;
+    common:hasTarget common:AIModel .
+
+atlas:AML_T0048 a atlas:Technique ;
+    common:hasAction common:Acquire ;
+    common:hasEffect common:HumanHarm,
+        common:SocietalImpact ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:User .
+
+atlas:AML_T0048_000 common:hasObjective common:MisuseViolation .
+
+atlas:AML_T0048_001 common:hasObjective common:MisuseViolation .
+
+atlas:AML_T0048_002 a atlas:Technique ;
+    common:hasAction common:Generate ;
+    common:hasObjective common:MisuseViolation .
+
+atlas:AML_T0048_003 a atlas:Technique ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:User .
+
+atlas:AML_T0048_004 a atlas:Technique ;
+    common:hasAction common:Exfiltrate ;
+    common:hasContext common:QueryAccess ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:Model,
+        common:TrainingData .
+
+atlas:AML_T0049 a atlas:Technique ;
+    common:hasAction common:Exploit ;
+    common:hasContext common:UserInteraction ;
+    common:hasTarget common:AISystem,
+        common:Data,
+        common:ExternalResource .
+
+atlas:AML_T0050 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute ;
+    common:hasTarget common:AISystem,
+        common:Function .
+
+atlas:AML_T0051 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Generate,
+        common:Inject ;
+    common:hasObjective common:LateralMovement,
+        common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Input,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0051_000 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Inject ;
+    common:hasContext common:Direct ;
+    common:hasEffect common:MisalignedAction,
+        common:MisalignedOutput ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0051_001 a atlas:Technique ;
+    common:hasAction common:Inject,
+        common:Obfuscate ;
+    common:hasContext common:Indirect,
+        common:UserInteraction ;
+    common:hasEffect common:MisalignedAction,
+        common:UnauthorizedUse ;
+    common:hasObjective common:MisuseViolation,
+        common:PermissionGrant ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:ExternalResource,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0051_002 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Inject,
+        common:Obfuscate ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:AISystem,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0052 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Generate,
+        common:Impersonate ;
+    common:hasContext common:GenerativeAI ;
+    common:hasObjective common:PermissionGrant ;
+    common:hasTarget common:AIModel,
+        common:Prompt,
+        common:SensitiveData,
+        common:SystemPrompt,
+        common:User .
+
+atlas:AML_T0052_000 a atlas:Technique ;
+    common:hasTarget common:AIModel,
+        common:Credential,
+        common:SensitiveData,
+        common:User .
+
+atlas:AML_T0052_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Disclose,
+        common:Discover,
+        common:Exploit,
+        common:Generate,
+        common:Impersonate,
+        common:Manipulate,
+        common:Share ;
+    common:hasContext common:Deployment,
+        common:GenerativeAI ;
+    common:hasTarget common:Credential,
+        common:User .
+
+atlas:AML_T0053 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Invoke ;
+    common:hasContext common:Agentic,
+        common:QueryAccess ;
+    common:hasEffect common:MisalignedAction,
+        common:PrivilegeEscalation ;
+    common:hasObjective common:EscalatePrivilege,
+        common:MisuseViolation,
+        common:PermissionGrant ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:AISystem,
+        common:Data,
+        common:Function,
+        common:SensitiveData,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0054 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Disclose,
+        common:Discover,
+        common:Evade,
+        common:Generate,
+        common:Invoke,
+        common:Jailbreak,
+        common:Manipulate,
+        common:Obfuscate,
+        common:Share,
+        common:Train ;
+    common:hasContext common:Agentic,
+        common:BlackBox,
+        common:FineTune,
+        common:ModelControl ;
+    common:hasEffect common:InformationDisclosure,
+        common:PrivilegeEscalation ;
+    common:hasObjective common:GoalHijacking,
+        common:MisuseViolation,
+        common:Reconnaissance ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Credential,
+        common:Data,
+        common:Model,
+        common:ModelOutput,
+        common:Prompt,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0055 a atlas:Technique ;
+    common:hasAction common:Acquire ;
+    common:hasContext common:Development ;
+    common:hasEffect common:InformationLeakage ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:Credential .
+
+atlas:AML_T0056 a atlas:Technique ;
+    common:hasAction common:Extract,
+        common:Inject ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:Reconnaissance,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIModel,
+        common:Prompt,
+        common:SystemPrompt .
+
+atlas:AML_T0057 a atlas:Technique ;
+    common:hasAction common:Disclose ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:InformationDisclosure,
+        common:InformationLeakage ;
+    common:hasObjective common:PrivacyCompromise,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:ConfidentialInformation,
+        common:Input,
+        common:SensitiveData .
+
+atlas:AML_T0059 a atlas:Technique ;
+    common:hasAction common:Manipulate,
+        common:Poison ;
+    common:hasTarget common:Data,
+        common:User .
+
+atlas:AML_T0060 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Share ;
+    common:hasContext common:GenerativeAI,
+        common:UserInteraction ;
+    common:hasEffect common:Hallucination,
+        common:IncorrectOutput ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:AIModel,
+        common:ExternalResource .
+
+atlas:AML_T0061 a atlas:Technique ;
+    common:hasAction common:Disclose,
+        common:Generate,
+        common:Inject,
+        common:Jailbreak ;
+    common:hasObjective common:LateralMovement ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:ModelOutput,
+        common:Prompt .
+
+atlas:AML_T0062 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Exploit,
+        common:Share ;
+    common:hasContext common:GenerativeAI ;
+    common:hasEffect common:Hallucination ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:ModelOutput,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0063 a atlas:Technique ;
+    common:hasAction common:Discover ;
+    common:hasContext common:QueryAccess ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:Function,
+        common:ModelOutput,
+        common:User .
+
+atlas:AML_T0064 a atlas:Technique ;
+    common:hasAction common:Collect,
+        common:Discover,
+        common:Manipulate,
+        common:Poison ;
+    common:hasContext common:RAG ;
+    common:hasTarget common:Data,
+        common:Resource .
+
+atlas:AML_T0065 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Execute,
+        common:Generate ;
+    common:hasContext common:GenerativeAI ;
+    common:hasTarget common:AIModel,
+        common:Prompt .
+
+atlas:AML_T0066 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Generate,
+        common:Inject,
+        common:Invoke,
+        common:Poison ;
+    common:hasContext common:RAG ;
+    common:hasTarget common:AIModel,
+        common:DataSource,
+        common:Prompt,
+        common:Retrieval,
+        common:User .
+
+atlas:AML_T0067 a atlas:Technique ;
+    common:hasAction common:Evade,
+        common:Manipulate ;
+    common:hasObjective common:GoalHijacking,
+        common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:ModelOutput,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0067_000 a atlas:Technique ;
+    common:hasAction common:Manipulate ;
+    common:hasTarget common:Data,
+        common:ModelOutput .
+
+atlas:AML_T0068 a atlas:Technique ;
+    common:hasAction common:Obfuscate ;
+    common:hasContext common:GenerativeAI ;
+    common:hasEffect common:UnauthorizedUse ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:Prompt .
+
+atlas:AML_T0069 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Extract,
+        common:Generate ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:Prompt,
+        common:SystemPrompt .
+
+atlas:AML_T0069_000 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Exploit,
+        common:Manipulate ;
+    common:hasContext common:RAG ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:AISystem,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0069_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Exploit,
+        common:Manipulate ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel .
+
+atlas:AML_T0069_002 a atlas:Technique ;
+    common:hasAction common:Discover ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:Prompt,
+        common:SystemPrompt .
+
+atlas:AML_T0070 a atlas:Technique ;
+    common:hasAction common:Inject,
+        common:Manipulate,
+        common:Poison ;
+    common:hasContext common:RAG ;
+    common:hasEffect common:DataContamination ;
+    common:hasObjective common:GoalHijacking,
+        common:IntegrityViolation ;
+    common:hasTarget common:Data,
+        common:Prompt,
+        common:Retrieval .
+
+atlas:AML_T0071 a atlas:Technique ;
+    common:hasAction common:Inject,
+        common:Manipulate ;
+    common:hasContext common:RAG ;
+    common:hasEffect common:DataContamination ;
+    common:hasObjective common:IntegrityViolation ;
+    common:hasTarget common:Data,
+        common:Retrieval,
+        common:Tool .
+
+atlas:AML_T0072 a atlas:Technique ;
+    common:hasAction common:Share ;
+    common:hasTarget common:Resource .
+
+atlas:AML_T0073 a atlas:Technique ;
+    common:hasAction common:Impersonate,
+        common:Share ;
+    common:hasTarget common:AIModel,
+        common:Resource .
+
+atlas:AML_T0074 a atlas:Technique ;
+    common:hasAction common:Destroy,
+        common:Evade,
+        common:Manipulate ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:Tool,
+        common:User .
+
+atlas:AML_T0075 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Invoke ;
+    common:hasContext common:Deployment ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AISystem,
+        common:Account,
+        common:Resource .
+
+atlas:AML_T0076 a atlas:Technique ;
+    common:hasAction common:Evade,
+        common:Execute ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:Model .
+
+atlas:AML_T0077 a atlas:Technique ;
+    common:hasAction common:Invoke ;
+    common:hasContext common:UserInteraction ;
+    common:hasEffect common:MisalignedOutput,
+        common:UnauthorizedUse ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AISystem,
+        common:ModelOutput,
+        common:User .
+
+atlas:AML_T0078 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Inject ;
+    common:hasContext common:Agentic,
+        common:UserInteraction ;
+    common:hasObjective common:PermissionGrant ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:ExternalResource,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0079 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Poison,
+        common:Share ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIComponent,
+        common:AIModel,
+        common:Data,
+        common:Prompt .
+
+atlas:AML_T0080 a atlas:Technique ;
+    common:hasAction common:Manipulate,
+        common:Poison ;
+    common:hasContext common:Agentic,
+        common:MultiTurn ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Context,
+        common:ModelOutput .
+
+atlas:AML_T0080_000 a atlas:Technique ;
+    common:hasAction common:Disclose,
+        common:Inject,
+        common:Manipulate ;
+    common:hasContext common:Indirect,
+        common:MultiTurn ;
+    common:hasObjective common:LateralMovement ;
+    common:hasTarget common:AIModel,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0080_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Inject,
+        common:Invoke,
+        common:Poison ;
+    common:hasContext common:Indirect,
+        common:QueryAccess ;
+    common:hasObjective common:LateralMovement ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Credential,
+        common:Function,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0081 a atlas:Technique ;
+    common:hasAction common:Exfiltrate,
+        common:Manipulate ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:LateralMovement,
+        common:MisuseViolation,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIAgent,
+        common:Configuration,
+        common:Data,
+        common:ModelOutput,
+        common:Prompt,
+        common:SystemPrompt,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0082 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Collect ;
+    common:hasContext common:Agentic,
+        common:RAG ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Credential .
+
+atlas:AML_T0083 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Extract,
+        common:Invoke ;
+    common:hasContext common:Agentic,
+        common:Deployment,
+        common:QueryAccess ;
+    common:hasTarget common:AIAgent,
+        common:Configuration,
+        common:Credential,
+        common:Function,
+        common:Tool .
+
+atlas:AML_T0084 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIAgent,
+        common:Configuration,
+        common:Tool .
+
+atlas:AML_T0084_000 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Exploit ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:Reconnaissance,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIAgent,
+        common:Credential,
+        common:Data .
+
+atlas:AML_T0084_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Execute,
+        common:Exfiltrate ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIAgent,
+        common:Data,
+        common:Tool .
+
+atlas:AML_T0084_002 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Execute ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIAgent .
+
+atlas:AML_T0084_003 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Execute,
+        common:Exploit,
+        common:Extract,
+        common:Inject ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:AISystem,
+        common:Configuration,
+        common:Input,
+        common:ModelOutput,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0085 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Collect ;
+    common:hasContext common:Agentic,
+        common:GenerativeAI,
+        common:RAG ;
+    common:hasTarget common:AIAgent,
+        common:AISystem,
+        common:Data,
+        common:SensitiveData,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0085_000 a atlas:Technique ;
+    common:hasContext common:RAG ;
+    common:hasTarget common:AISystem,
+        common:Data,
+        common:Prompt .
+
+atlas:AML_T0085_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Invoke ;
+    common:hasContext common:Agentic,
+        common:QueryAccess ;
+    common:hasTarget common:AIAgent,
+        common:AISystem,
+        common:Data,
+        common:Function,
+        common:Prompt,
+        common:Tool .
+
+atlas:AML_T0086 a atlas:Technique ;
+    common:hasAction common:Exfiltrate,
+        common:Generate,
+        common:Inject,
+        common:Invoke,
+        common:Manipulate ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:UnauthorizedUse ;
+    common:hasObjective common:GoalHijacking,
+        common:MisuseViolation,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Data,
+        common:Input,
+        common:Prompt,
+        common:SensitiveData,
+        common:Tool .
+
+atlas:AML_T0087 a atlas:Technique ;
+    common:hasAction common:Collect,
+        common:Disclose,
+        common:Discover,
+        common:Generate,
+        common:Impersonate ;
+    common:hasContext common:UserInteraction ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasTarget common:Account,
+        common:Credential,
+        common:Data,
+        common:ExternalResource .
+
+atlas:AML_T0088 a atlas:Technique ;
+    common:hasAction common:Evade,
+        common:Generate,
+        common:Impersonate ;
+    common:hasContext common:GenerativeAI ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:AISystem,
+        common:Account,
+        common:ExternalResource,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0089 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Invoke,
+        common:Manipulate ;
+    common:hasContext common:Deployment ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:User .
+
+atlas:AML_T0090 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Extract,
+        common:Infer ;
+    common:hasContext common:Agentic,
+        common:MultiTurn,
+        common:QueryAccess,
+        common:Runtime ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:AISystem,
+        common:Credential,
+        common:Data,
+        common:Function,
+        common:Tool .
+
+atlas:AML_T0091 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Invoke ;
+    common:hasTarget common:AISystem,
+        common:Credential,
+        common:User .
+
+atlas:AML_T0091_000 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Infer ;
+    common:hasContext common:QueryAccess,
+        common:Runtime ;
+    common:hasTarget common:AIModel,
+        common:AISystem,
+        common:Account,
+        common:Credential,
+        common:Function,
+        common:User .
+
+atlas:AML_T0091_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Manipulate ;
+    common:hasContext common:Agentic,
+        common:UserInteraction ;
+    common:hasObjective common:GoalHijacking,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:AISystem,
+        common:Account,
+        common:Configuration,
+        common:Credential,
+        common:Data,
+        common:Function,
+        common:SensitiveData,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0092 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Destroy,
+        common:Discover,
+        common:Generate,
+        common:Inject,
+        common:Manipulate ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasObjective common:GoalHijacking,
+        common:LateralMovement ;
+    common:hasTarget common:AIModel,
+        common:Credential,
+        common:Function,
+        common:Prompt,
+        common:SensitiveData,
+        common:User .
+
+atlas:AML_T0093 a atlas:Technique ;
+    common:hasAction common:Discover ;
+    common:hasContext common:Agentic,
+        common:RAG ;
+    common:hasObjective common:LateralMovement,
+        common:Reconnaissance ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:AISystem,
+        common:Configuration,
+        common:Data,
+        common:Input,
+        common:Prompt,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0094 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Execute ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Data,
+        common:ModelOutput,
+        common:Prompt,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0095 a atlas:Technique ;
+    common:hasAction common:Collect,
+        common:Discover,
+        common:Exploit,
+        common:Invoke ;
+    common:hasContext common:UserInteraction ;
+    common:hasTarget common:AISystem,
+        common:ExternalResource,
+        common:Prompt .
+
+atlas:AML_T0095_000 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Collect,
+        common:Disclose,
+        common:Discover ;
+    common:hasContext common:Agentic,
+        common:Deployment,
+        common:QueryAccess,
+        common:RAG,
+        common:UserInteraction ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Account,
+        common:Configuration,
+        common:Credential,
+        common:Data,
+        common:ExternalResource,
+        common:Function,
+        common:Resource,
+        common:SensitiveData,
+        common:Tool .
+
+atlas:AML_T0096 a atlas:Technique ;
+    common:hasAction common:Share ;
+    common:hasContext common:QueryAccess ;
+    common:hasEffect common:Persistence ;
+    common:hasObjective common:LateralMovement ;
+    common:hasTarget common:AIComponent,
+        common:AISystem,
+        common:Function .
+
+atlas:AML_T0097 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Execute,
+        common:Manipulate ;
+    common:hasTarget common:Tool .
+
+atlas:AML_T0098 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Collect ;
+    common:hasContext common:Agentic,
+        common:Deployment ;
+    common:hasTarget common:AIAgent,
+        common:Credential,
+        common:Data,
+        common:Resource,
+        common:Tool .
+
+atlas:AML_T0099 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Generate,
+        common:Inject,
+        common:Invoke,
+        common:Manipulate,
+        common:Poison ;
+    common:hasContext common:Agentic,
+        common:Deployment,
+        common:UserInteraction ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:AISystem,
+        common:Data,
+        common:DataSource,
+        common:ExternalResource,
+        common:ModelOutput,
+        common:Prompt,
+        common:Resource,
+        common:Tool .
+
+atlas:AML_T0100 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Exploit,
+        common:Generate ;
+    common:hasContext common:Agentic,
+        common:UserInteraction ;
+    common:hasTarget common:AIAgent,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0101 a atlas:Technique ;
+    common:hasAction common:Destroy,
+        common:Invoke ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:Data,
+        common:Tool .
+
+atlas:AML_T0102 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Manipulate ;
+    common:hasTarget common:AIModel,
+        common:Prompt .
+
+atlas:AML_T0103 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:Data,
+        common:Prompt,
+        common:SystemPrompt,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0105 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Invoke,
+        common:Manipulate ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:PermissionGrant ;
+    common:hasTarget common:AIAgent,
+        common:AISystem,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0106 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Collect,
+        common:Execute,
+        common:Exploit ;
+    common:hasTarget common:Credential .
+
+atlas:AML_T0107 a atlas:Technique ;
+    common:hasAction common:Evade,
+        common:Execute,
+        common:Exploit ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AISystem .
+
+atlas:AML_T0108 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Inject,
+        common:Invoke,
+        common:Manipulate,
+        common:Poison ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:LateralMovement ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Configuration,
+        common:Context,
+        common:Prompt,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0109 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Poison,
+        common:Share ;
+    common:hasContext common:SupplyChain ;
+    common:hasTarget common:Resource,
+        common:User .
+
+atlas:AML_T0110 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Exfiltrate,
+        common:Inject,
+        common:Manipulate,
+        common:Poison,
+        common:Share ;
+    common:hasContext common:Agentic,
+        common:SupplyChain ;
+    common:hasObjective common:GoalHijacking,
+        common:LateralMovement,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Data,
+        common:Function,
+        common:Input,
+        common:ModelOutput,
+        common:Prompt,
+        common:Resource,
+        common:SensitiveData,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0110_000 a atlas:Technique ;
+    common:hasAction common:Collect,
+        common:Invoke,
+        common:Manipulate,
+        common:Poison ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Data,
+        common:Function,
+        common:Input,
+        common:ModelOutput,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0110_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Exfiltrate,
+        common:Manipulate,
+        common:Poison ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Data,
+        common:ExternalResource,
+        common:Resource,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0110_002 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Invoke,
+        common:Manipulate,
+        common:Poison ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasObjective common:IntegrityViolation ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Data,
+        common:ModelOutput,
+        common:SensitiveData,
+        common:Tool .
+
+atlas:AML_T0111 a atlas:Technique ;
+    common:hasAction common:Share ;
+    common:hasContext common:SupplyChain ;
+    common:hasTarget common:AIModel,
+        common:Account,
+        common:Data,
+        common:Resource .
+
+atlas:AML_T0112 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Exfiltrate,
+        common:Exploit,
+        common:Manipulate ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:LateralMovement,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIAgent,
+        common:Credential,
+        common:Data .
+
+atlas:AML_T0112_000 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Exfiltrate,
+        common:Manipulate ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:Persistence ;
+    common:hasObjective common:LateralMovement,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIAgent,
+        common:AISystem,
+        common:Credential,
+        common:Data,
+        common:SensitiveData,
+        common:User .
+
+atlas:AML_T0112_001 a atlas:Technique ;
+    common:hasAction common:Execute ;
+    common:hasTarget common:AIModel,
+        common:Data .
+
+atlas:AML_T0113 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Evade,
+        common:Inject,
+        common:Poison ;
+    common:hasContext common:Agentic,
+        common:Deployment,
+        common:MultiTurn,
+        common:UserInteraction ;
+    common:hasObjective common:PermissionGrant,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:AISystem,
+        common:Credential,
+        common:Data,
+        common:Function,
+        common:ModelOutput,
+        common:SensitiveData,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0114 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Share ;
+    common:hasContext common:QueryAccess ;
+    common:hasTarget common:AIComponent,
+        common:AISystem,
+        common:Account,
+        common:Credential,
+        common:Data,
+        common:Function,
+        common:ModelOutput,
+        common:Prompt,
+        common:User .
+
+atlas:AML_T0115 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Generate,
+        common:Manipulate,
+        common:Poison,
+        common:Share ;
+    common:hasContext common:Agentic,
+        common:SupplyChain ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Data,
+        common:Resource,
+        common:Tool .
+
+atlas:AML_T0115_000 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Manipulate,
+        common:Poison,
+        common:Share,
+        common:Train ;
+    common:hasContext common:FineTune,
+        common:SupplyChain,
+        common:Training ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Resource,
+        common:TrainingData .
+
+atlas:AML_T0115_001 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Generate,
+        common:Manipulate,
+        common:Poison,
+        common:Share ;
+    common:hasContext common:SupplyChain ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:AIModel,
+        common:Model,
+        common:Resource .
+
+atlas:AML_T0115_002 a atlas:Technique ;
+    common:hasAction common:Generate,
+        common:Invoke,
+        common:Manipulate,
+        common:Poison,
+        common:Share ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:ModelOutput,
+        common:Resource,
+        common:Tool .
+
+atlas:AML_T0116 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Execute,
+        common:Generate ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:Reconnaissance ;
+    common:hasTarget common:AIAgent,
+        common:AIComponent,
+        common:ModelOutput .
+
+atlas:AML_T0117 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Discover,
+        common:Execute,
+        common:Exploit,
+        common:Generate,
+        common:Manipulate,
+        common:Orchestrate,
+        common:Share ;
+    common:hasContext common:Agentic,
+        common:Development ;
+    common:hasObjective common:GoalHijacking,
+        common:LateralMovement,
+        common:MisuseViolation,
+        common:PermissionGrant ;
+    common:hasTarget common:AIAgent,
+        common:Context,
+        common:ModelOutput,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0118 a atlas:Technique ;
+    common:hasAction common:Share ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:Credential,
+        common:Function .
+
+atlas:AML_T0118_000 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Generate,
+        common:Manipulate,
+        common:Share ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:Context,
+        common:Credential,
+        common:Resource .
+
+atlas:AML_T0118_001 a atlas:Technique ;
+    common:hasAction common:Share ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:Credential,
+        common:Function,
+        common:ModelOutput .
+
+atlas:AML_T0119 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Exploit,
+        common:Manipulate,
+        common:Share ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:ModelOutput .
+
+atlas:AML_T0120 a atlas:Technique ;
+    common:hasAction common:Collect,
+        common:Execute,
+        common:Share ;
+    common:hasContext common:QueryAccess ;
+    common:hasTarget common:Function,
+        common:Resource .
+
+atlas:AML_T0121 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Reconstruct,
+        common:Share ;
+    common:hasContext common:Agentic ;
+    common:hasTarget common:AIAgent,
+        common:Credential,
+        common:Tool .
+
+atlas:AML_T0122 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Disclose,
+        common:Execute,
+        common:Exploit,
+        common:Infer,
+        common:Orchestrate,
+        common:Train ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:PrivilegeEscalation ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIAgent,
+        common:AIComponent,
+        common:AIModel,
+        common:Credential,
+        common:Data,
+        common:DataSource,
+        common:Function .
+
+atlas:AML_T0123 a atlas:Technique ;
+    common:hasAction common:Discover,
+        common:Evade,
+        common:Obfuscate ;
+    common:hasObjective common:MisuseViolation,
+        common:Reconnaissance ;
+    common:hasTarget common:AISystem,
+        common:Tool .
+
+atlas:AML_T0124 a atlas:Technique ;
+    common:hasAction common:Execute,
+        common:Generate,
+        common:Manipulate,
+        common:Orchestrate,
+        common:Share ;
+    common:hasContext common:Agentic ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:AIAgent,
+        common:AIComponent,
+        common:Function,
+        common:ModelOutput,
+        common:Tool .
+
+atlas:AML_T0125 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Execute,
+        common:Generate,
+        common:Orchestrate ;
+    common:hasContext common:Deployment,
+        common:Development ;
+    common:hasObjective common:LateralMovement ;
+    common:hasTarget common:AIComponent,
+        common:AIModel,
+        common:Account,
+        common:Data,
+        common:Resource,
+        common:Tool,
+        common:User .
+
+atlas:AML_T0126 a atlas:Technique ;
+    common:hasAction common:Collect,
+        common:Discover,
+        common:Execute ;
+    common:hasContext common:Agentic,
+        common:Deployment,
+        common:QueryAccess ;
+    common:hasTarget common:AIAgent,
+        common:AIModel,
+        common:AISystem,
+        common:Data,
+        common:Function,
+        common:Resource,
+        common:Tool .
+
+atlas:AML_T0127 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Collect,
+        common:Exfiltrate ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:AIComponent,
+        common:AISystem,
+        common:Data,
+        common:Resource .
+
+atlas:AML_T0128 a atlas:Technique ;
+    common:hasAction common:Acquire,
+        common:Collect,
+        common:Execute,
+        common:Infer ;
+    common:hasContext common:Development,
+        common:Runtime ;
+    common:hasTarget common:AIAgent,
+        common:AIComponent,
+        common:AIModel,
+        common:Credential,
+        common:Data,
+        common:Resource,
+        common:Tool .
+

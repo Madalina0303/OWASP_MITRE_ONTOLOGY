@@ -1,0 +1,2028 @@
+@prefix atlas: <http://example.org/mitre_atlas#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://example.org/mitre_atlas> a owl:Ontology ;
+    owl:versionIRI <http://example.org/mitre_atlas/2026.08> .
+
+atlas:AML_T0000_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0000.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Journals and Conference Proceedings"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0000 .
+
+atlas:AML_T0000_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0000.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Pre-Print Repositories"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0000 .
+
+atlas:AML_T0000_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0000.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Technical Blogs"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0000 .
+
+atlas:AML_T0001 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Search Open AI Vulnerability Analysis"@en .
+
+atlas:AML_T0002_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0002.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Datasets"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0002 .
+
+atlas:AML_T0002_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0002.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Models"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0002 .
+
+atlas:AML_T0002_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0002.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Agent Configuration"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0002 .
+
+atlas:AML_T0003 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0003" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Search Victim-Owned Websites"@en .
+
+atlas:AML_T0004 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0004" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Search Application Repositories"@en .
+
+atlas:AML_T0005_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0005.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Train Proxy via Gathered AI Artifacts"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0005 .
+
+atlas:AML_T0005_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0005.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Train Proxy via Replication"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0005 .
+
+atlas:AML_T0005_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0005.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Use Pre-Trained Model"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0005 .
+
+atlas:AML_T0006 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0006" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Active Scanning"@en .
+
+atlas:AML_T0007 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0007" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Discover AI Artifacts"@en .
+
+atlas:AML_T0008_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0008.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Development Workspaces"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0008 .
+
+atlas:AML_T0008_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0008.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Consumer Hardware"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0008 .
+
+atlas:AML_T0008_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0008.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Domains"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0008 .
+
+atlas:AML_T0008_003 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0008.003" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Physical Countermeasures"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0008 .
+
+atlas:AML_T0008_004 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0008.004" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Serverless"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0008 .
+
+atlas:AML_T0008_005 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0008.005" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Service Proxies"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0008 .
+
+atlas:AML_T0010_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0010.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Hardware"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0010 .
+
+atlas:AML_T0010_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0010.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Software"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0010 .
+
+atlas:AML_T0010_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0010.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Data"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0010 .
+
+atlas:AML_T0010_003 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0010.003" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Model"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0010 .
+
+atlas:AML_T0010_004 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0010.004" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Container Registry"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0010 .
+
+atlas:AML_T0010_005 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0010.005" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Agent Tool"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0010 .
+
+atlas:AML_T0011_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0011.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Unsafe AI Artifacts"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0011 .
+
+atlas:AML_T0011_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0011.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Malicious Package"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0011 .
+
+atlas:AML_T0011_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0011.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Poisoned AI Agent Tool"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0011 .
+
+atlas:AML_T0011_003 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0011.003" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Malicious Link"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0011 .
+
+atlas:AML_T0012 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004,
+        atlas:AML_TA0012,
+        atlas:AML_TA0015 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0012" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Valid Accounts"@en .
+
+atlas:AML_T0013 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0013" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Discover AI Model Ontology"@en .
+
+atlas:AML_T0014 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0014" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Discover AI Model Family"@en .
+
+atlas:AML_T0015 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004,
+        atlas:AML_TA0007,
+        atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0015" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Evade AI Model"@en .
+
+atlas:AML_T0016_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0016.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Adversarial AI Attack Implementations"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0016 .
+
+atlas:AML_T0016_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0016.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Software Tools"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0016 .
+
+atlas:AML_T0016_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0016.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Generative AI"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0016 .
+
+atlas:AML_T0016_003 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0016.003" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Exploits"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0016 .
+
+atlas:AML_T0016_004 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0016.004" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Agent Tools"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0016 .
+
+atlas:AML_T0017_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0017.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Adversarial AI Attacks"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0017 .
+
+atlas:AML_T0017_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0017.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Autonomous Exploit Development"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0017 .
+
+atlas:AML_T0017_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0017.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Agent Tools"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0017 .
+
+atlas:AML_T0018_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001,
+        atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0018.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Poison AI Model"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0018 .
+
+atlas:AML_T0018_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001,
+        atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0018.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Modify AI Model Architecture"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0018 .
+
+atlas:AML_T0018_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001,
+        atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0018.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Embed Malware"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0018 .
+
+atlas:AML_T0018_003 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001,
+        atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0018.003" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Modify Prompt Construction Logic"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0018 .
+
+atlas:AML_T0020 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0020" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Training Data Poisoning"@en .
+
+atlas:AML_T0021 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0021" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Establish Accounts"@en .
+
+atlas:AML_T0024_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0010 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0024.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Infer Training Data Membership"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0024 .
+
+atlas:AML_T0024_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0010 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0024.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Invert AI Model"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0024 .
+
+atlas:AML_T0024_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0010 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0024.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Extract AI Model"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0024 .
+
+atlas:AML_T0025 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0010 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0025" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Exfiltration via Cyber Means"@en .
+
+atlas:AML_T0029 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0029" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Denial of AI Service"@en .
+
+atlas:AML_T0031 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0031" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Erode AI Model Integrity"@en .
+
+atlas:AML_T0034_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0034.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Excessive Queries"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0034 .
+
+atlas:AML_T0034_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0034.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Resource-Intensive Queries"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0034 .
+
+atlas:AML_T0034_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0034.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Agentic Resource Consumption"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0034 .
+
+atlas:AML_T0035 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0009 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0035" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Artifact Collection"@en .
+
+atlas:AML_T0036 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0009 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0036" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Data from Information Repositories"@en .
+
+atlas:AML_T0037 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0009 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0037" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Data from Local System"@en .
+
+atlas:AML_T0040 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0000 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0040" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Model Inference API Access"@en .
+
+atlas:AML_T0041 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0000 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0041" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Physical Environment Access"@en .
+
+atlas:AML_T0042 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0042" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Verify Attack"@en .
+
+atlas:AML_T0043_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0043.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "White-Box Optimization"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0043 .
+
+atlas:AML_T0043_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0043.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Black-Box Optimization"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0043 .
+
+atlas:AML_T0043_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0043.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Black-Box Transfer"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0043 .
+
+atlas:AML_T0043_003 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0043.003" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Manual Modification"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0043 .
+
+atlas:AML_T0043_004 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0043.004" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Insert Backdoor Trigger"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0043 .
+
+atlas:AML_T0044 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0000 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0044" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Full AI Model Access"@en .
+
+atlas:AML_T0046 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0046" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Spamming AI System with Chaff Data"@en .
+
+atlas:AML_T0047 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0000 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0047" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI-Enabled Product or Service"@en .
+
+atlas:AML_T0048_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0048.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Financial Harm"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0048 .
+
+atlas:AML_T0048_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0048.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Reputational Harm"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0048 .
+
+atlas:AML_T0048_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0048.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Societal Harm"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0048 .
+
+atlas:AML_T0048_003 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0048.003" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "User Harm"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0048 .
+
+atlas:AML_T0048_004 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0048.004" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Intellectual Property Theft"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0048 .
+
+atlas:AML_T0049 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0049" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Exploit Public-Facing Application"@en .
+
+atlas:AML_T0050 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0050" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Command and Scripting Interpreter"@en .
+
+atlas:AML_T0051_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0051.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Direct"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0051 .
+
+atlas:AML_T0051_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0051.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Indirect"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0051 .
+
+atlas:AML_T0051_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0051.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Triggered"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0051 .
+
+atlas:AML_T0052_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004,
+        atlas:AML_TA0015 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0052.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Spearphishing via Social Engineering LLM"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0052 .
+
+atlas:AML_T0052_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004,
+        atlas:AML_TA0015 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0052.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Deepfake-Assisted Phishing"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0052 .
+
+atlas:AML_T0053 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005,
+        atlas:AML_TA0012,
+        atlas:AML_TA0015 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0053" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Agent Tool Invocation"@en .
+
+atlas:AML_T0054 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007,
+        atlas:AML_TA0012 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0054" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "LLM Jailbreak"@en .
+
+atlas:AML_T0055 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0013 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0055" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Unsecured Credentials"@en .
+
+atlas:AML_T0056 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0010 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0056" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Extract LLM System Prompt"@en .
+
+atlas:AML_T0057 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0010 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0057" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "LLM Data Leakage"@en .
+
+atlas:AML_T0059 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0059" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Erode Dataset Integrity"@en .
+
+atlas:AML_T0060 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0060" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Publish Hallucinated Entities"@en .
+
+atlas:AML_T0061 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0061" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "LLM Prompt Self-Replication"@en .
+
+atlas:AML_T0062 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0062" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Discover LLM Hallucinations"@en .
+
+atlas:AML_T0063 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0063" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Discover AI Model Outputs"@en .
+
+atlas:AML_T0064 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0064" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Gather RAG-Indexed Targets"@en .
+
+atlas:AML_T0065 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0065" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "LLM Prompt Crafting"@en .
+
+atlas:AML_T0066 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0066" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Retrieval Content Crafting"@en .
+
+atlas:AML_T0067_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0067.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Citations"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0067 .
+
+atlas:AML_T0068 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0068" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "LLM Prompt Obfuscation"@en .
+
+atlas:AML_T0069_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0069.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Special Character Sets"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0069 .
+
+atlas:AML_T0069_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0069.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "System Instruction Keywords"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0069 .
+
+atlas:AML_T0069_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0069.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "System Prompt"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0069 .
+
+atlas:AML_T0070 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0070" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "RAG Poisoning"@en .
+
+atlas:AML_T0071 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0071" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "False RAG Entry Injection"@en .
+
+atlas:AML_T0072 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0014 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0072" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Cyber Communication Channel"@en .
+
+atlas:AML_T0073 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0073" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Impersonation"@en .
+
+atlas:AML_T0074 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0074" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Masquerading"@en .
+
+atlas:AML_T0075 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0075" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Enterprise Resource Discovery"@en .
+
+atlas:AML_T0076 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0076" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Corrupt AI Model"@en .
+
+atlas:AML_T0077 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0010 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0077" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "LLM Response Rendering"@en .
+
+atlas:AML_T0078 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0078" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Drive-by Compromise"@en .
+
+atlas:AML_T0079 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0079" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Stage Capabilities"@en .
+
+atlas:AML_T0080_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0080.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Memory"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0080 .
+
+atlas:AML_T0080_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0080.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Thread"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0080 .
+
+atlas:AML_T0081 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006,
+        atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0081" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Modify AI Agent Configuration"@en .
+
+atlas:AML_T0082 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0013 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0082" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "RAG Credential Harvesting"@en .
+
+atlas:AML_T0083 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0013 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0083" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Credentials from AI Agent Configuration"@en .
+
+atlas:AML_T0084_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0084.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Embedded Knowledge"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0084 .
+
+atlas:AML_T0084_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0084.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Tool Definitions"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0084 .
+
+atlas:AML_T0084_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0084.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Activation Triggers"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0084 .
+
+atlas:AML_T0084_003 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0084.003" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Call Chains"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0084 .
+
+atlas:AML_T0085_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0009 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0085.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "RAG Databases"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0085 .
+
+atlas:AML_T0085_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0009 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0085.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Agent Tools"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0085 .
+
+atlas:AML_T0086 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0010 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0086" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Exfiltration via AI Agent Tool Invocation"@en .
+
+atlas:AML_T0087 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0087" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Gather Victim Identity Information"@en .
+
+atlas:AML_T0088 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0088" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Generate Deepfakes"@en .
+
+atlas:AML_T0089 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0089" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Enterprise Environment Discovery"@en .
+
+atlas:AML_T0090 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0013 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0090" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "OS Credential Dumping"@en .
+
+atlas:AML_T0091_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0015 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0091.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Application Access Token"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0091 .
+
+atlas:AML_T0091_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0015 ;
+    atlas:appliesToPlatform atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0091.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Web Session Cookie"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0091 .
+
+atlas:AML_T0092 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0092" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Manipulate User LLM Chat History"@en .
+
+atlas:AML_T0093 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004,
+        atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0093" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Prompt Infiltration via Public-Facing Application"@en .
+
+atlas:AML_T0094 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0094" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Delay Execution of LLM Instructions"@en .
+
+atlas:AML_T0095_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0095.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Code Repositories"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0095 .
+
+atlas:AML_T0096 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0014 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0096" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Service API"@en .
+
+atlas:AML_T0097 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0097" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Virtualization/Sandbox Evasion"@en .
+
+atlas:AML_T0098 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0013 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0098" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Agent Tool Credential Harvesting"@en .
+
+atlas:AML_T0099 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0099" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "AI Agent Tool Data Poisoning"@en .
+
+atlas:AML_T0100 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0100" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Agent Clickbait"@en .
+
+atlas:AML_T0101 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0101" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Data Destruction via AI Agent Tool Invocation"@en .
+
+atlas:AML_T0102 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0102" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Generate Malicious Commands"@en .
+
+atlas:AML_T0103 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0103" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Deploy AI Agent"@en .
+
+atlas:AML_T0105 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0012 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0105" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Escape to Host"@en .
+
+atlas:AML_T0106 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0013 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0106" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Exploitation for Credential Access"@en .
+
+atlas:AML_T0107 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0107" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Exploitation for Defense Evasion"@en .
+
+atlas:AML_T0108 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0014 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0108" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Agent"@en .
+
+atlas:AML_T0109 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0109" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Supply Chain Rug Pull"@en .
+
+atlas:AML_T0110_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0110.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Definition and Instructions"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0110 .
+
+atlas:AML_T0110_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0110.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Implementation"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0110 .
+
+atlas:AML_T0110_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0110.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Runtime Response"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0110 .
+
+atlas:AML_T0111 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0111" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Supply Chain Reputation Inflation"@en .
+
+atlas:AML_T0112_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0112.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Local AI Agent"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0112 .
+
+atlas:AML_T0112_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0112.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "AI Artifacts"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0112 .
+
+atlas:AML_T0113 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0013 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0113" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Steal Web Session Cookie"@en .
+
+atlas:AML_T0114 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0014 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0114" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Service Web Interface"@en .
+
+atlas:AML_T0115_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0115.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Datasets"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0115 .
+
+atlas:AML_T0115_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0115.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Models"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0115 .
+
+atlas:AML_T0115_002 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0115.002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Agent Tools"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0115 .
+
+atlas:AML_T0116 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0116" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Autonomous Reconnaissance"@en .
+
+atlas:AML_T0117 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0117" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Autonomous Attack-Path Adaptation"@en .
+
+atlas:AML_T0118_000 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0118.000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Communication via Shared Artifacts"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0118 .
+
+atlas:AML_T0118_001 a atlas:Subtechnique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0118.001" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Direct Agent Communication"@en ;
+    atlas:isSubtechniqueOf atlas:AML_T0118 .
+
+atlas:AML_T0119 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0119" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Exploit Automated Artifact Processing Pipeline"@en .
+
+atlas:AML_T0120 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0014 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0120" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Artifact Repository"@en .
+
+atlas:AML_T0121 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0121" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Agent Environment Reconstruction"@en .
+
+atlas:AML_T0122 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0015 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0122" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Exploitation of Remote Services"@en .
+
+atlas:AML_T0123 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0123" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Obfuscated Files or Information"@en .
+
+atlas:AML_T0124 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0124" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Autonomous Attack Orchestration"@en .
+
+atlas:AML_T0125 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0125" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Create Account"@en .
+
+atlas:AML_T0126 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0009 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0126" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Automated Collection"@en .
+
+atlas:AML_T0127 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0009 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0127" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Data Staged"@en .
+
+atlas:AML_T0128 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0128" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Compromise Infrastructure"@en .
+
+atlas:accomplishesTactic a owl:ObjectProperty ;
+    rdfs:domain atlas:Technique ;
+    rdfs:range atlas:Tactic .
+
+atlas:appliesToPlatform a owl:ObjectProperty ;
+    rdfs:domain atlas:Technique ;
+    rdfs:range atlas:Platform .
+
+atlas:hasMaturityLevel a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain atlas:Technique ;
+    rdfs:range atlas:MaturityLevel .
+
+atlas:hasName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain atlas:ATLAS_Entity .
+
+atlas:isSubtechniqueOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain atlas:Subtechnique ;
+    rdfs:range atlas:Technique .
+
+atlas:AML_T0067 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0007 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0067" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "LLM Trusted Output Components Manipulation"@en .
+
+atlas:AML_T0095 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0095" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Search Open Websites/Domains"@en .
+
+atlas:hasID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain atlas:ATLAS_Entity .
+
+atlas:AML_T0052 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004,
+        atlas:AML_TA0015 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0052" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Phishing"@en .
+
+atlas:AML_T0080 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0080" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "AI Agent Context Poisoning"@en .
+
+atlas:AML_T0085 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0009 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0085" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Data from AI Services"@en .
+
+atlas:AML_T0091 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0015 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0091" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Use Alternate Authentication Material"@en .
+
+atlas:AML_T0112 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0112" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Machine Compromise"@en .
+
+atlas:AML_T0118 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0118" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Autonomous AI Agent Communication"@en .
+
+atlas:AML_T0000 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0002 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0000" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Search Open Technical Databases"@en .
+
+atlas:AML_T0002 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0002" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Acquire Public AI Artifacts"@en .
+
+atlas:AML_T0005 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0005" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Create Proxy AI Model"@en .
+
+atlas:AML_T0017 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0017" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Develop Capabilities"@en .
+
+atlas:AML_T0024 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0010 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0024" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Exfiltration via AI Inference API"@en .
+
+atlas:AML_T0034 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0034" ;
+    atlas:hasMaturityLevel atlas:Maturity_Feasible ;
+    atlas:hasName "Cost Harvesting"@en .
+
+atlas:AML_T0051 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0051" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "LLM Prompt Injection"@en .
+
+atlas:AML_T0069 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI ;
+    atlas:hasID "AML.T0069" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Discover LLM System Information"@en .
+
+atlas:AML_T0110 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0110" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Agent Tool Poisoning"@en .
+
+atlas:AML_T0115 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0115" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Publish Poisoned AI Artifacts"@en .
+
+atlas:AML_T0011 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0005 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0011" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "User Execution"@en .
+
+atlas:AML_T0018 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001,
+        atlas:AML_TA0006 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0018" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Manipulate AI Model"@en .
+
+atlas:AML_T0084 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0008 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI ;
+    atlas:hasID "AML.T0084" ;
+    atlas:hasMaturityLevel atlas:Maturity_Demonstrated ;
+    atlas:hasName "Discover AI Agent Configuration"@en .
+
+atlas:AML_TA0000 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0000" ;
+    atlas:hasName "AI Model Access"@en .
+
+atlas:AML_TA0012 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0012" ;
+    atlas:hasName "Privilege Escalation"@en .
+
+atlas:AML_T0016 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0016" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Obtain Capabilities"@en .
+
+atlas:AML_T0043 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0001 ;
+    atlas:appliesToPlatform atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0043" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Craft Adversarial Data"@en .
+
+atlas:AML_T0048 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0011 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Enterprise,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0048" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "External Harms"@en .
+
+atlas:AML_TA0014 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0014" ;
+    atlas:hasName "Command and Control"@en .
+
+atlas:MaturityLevel a owl:Class ;
+    rdfs:subClassOf atlas:ATLAS_Entity .
+
+atlas:AML_T0008 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0003 ;
+    atlas:appliesToPlatform atlas:Platform_Enterprise ;
+    atlas:hasID "AML.T0008" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "Acquire Infrastructure"@en .
+
+atlas:AML_T0010 a atlas:Technique,
+        owl:NamedIndividual ;
+    atlas:accomplishesTactic atlas:AML_TA0004 ;
+    atlas:appliesToPlatform atlas:Platform_Agentic_AI,
+        atlas:Platform_Generative_AI,
+        atlas:Platform_Predictive_AI ;
+    atlas:hasID "AML.T0010" ;
+    atlas:hasMaturityLevel atlas:Maturity_Realized ;
+    atlas:hasName "AI Supply Chain Compromise"@en .
+
+atlas:ATLAS_Entity a owl:Class ;
+    owl:hasKey ( atlas:hasID ) .
+
+atlas:Platform a owl:Class ;
+    rdfs:subClassOf atlas:ATLAS_Entity .
+
+atlas:AML_TA0013 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0013" ;
+    atlas:hasName "Credential Access"@en .
+
+atlas:AML_TA0009 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0009" ;
+    atlas:hasName "Collection"@en .
+
+atlas:AML_TA0010 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0010" ;
+    atlas:hasName "Exfiltration"@en .
+
+atlas:AML_TA0015 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0015" ;
+    atlas:hasName "Lateral Movement"@en .
+
+atlas:AML_TA0002 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0002" ;
+    atlas:hasName "Reconnaissance"@en .
+
+atlas:AML_TA0005 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0005" ;
+    atlas:hasName "Execution"@en .
+
+atlas:AML_TA0004 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0004" ;
+    atlas:hasName "Initial Access"@en .
+
+atlas:AML_TA0008 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0008" ;
+    atlas:hasName "Discovery"@en .
+
+atlas:AML_TA0007 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0007" ;
+    atlas:hasName "Defense Evasion"@en .
+
+atlas:Maturity_Feasible a atlas:MaturityLevel,
+        owl:NamedIndividual ;
+    atlas:hasName "Feasible"@en .
+
+atlas:Tactic a owl:Class ;
+    rdfs:subClassOf atlas:ATLAS_Entity .
+
+atlas:AML_TA0011 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0011" ;
+    atlas:hasName "Impact"@en .
+
+atlas:AML_TA0006 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0006" ;
+    atlas:hasName "Persistence"@en .
+
+atlas:AML_TA0001 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0001" ;
+    atlas:hasName "AI Attack Adaptation"@en .
+
+atlas:AML_TA0003 a atlas:Tactic,
+        owl:NamedIndividual ;
+    atlas:hasID "AML.TA0003" ;
+    atlas:hasName "Resource Development"@en .
+
+atlas:Platform_Predictive_AI a atlas:Platform,
+        owl:NamedIndividual ;
+    atlas:hasName "Predictive AI"@en .
+
+atlas:Platform_Enterprise a atlas:Platform,
+        owl:NamedIndividual ;
+    atlas:hasName "Enterprise"@en .
+
+atlas:Maturity_Demonstrated a atlas:MaturityLevel,
+        owl:NamedIndividual ;
+    atlas:hasName "Demonstrated"@en .
+
+atlas:Subtechnique a owl:Class ;
+    rdfs:subClassOf atlas:Technique .
+
+atlas:Maturity_Realized a atlas:MaturityLevel,
+        owl:NamedIndividual ;
+    atlas:hasName "Realized"@en .
+
+atlas:Platform_Generative_AI a atlas:Platform,
+        owl:NamedIndividual ;
+    atlas:hasName "Generative AI"@en .
+
+atlas:Technique a owl:Class ;
+    rdfs:subClassOf atlas:ATLAS_Entity .
+
+atlas:Platform_Agentic_AI a atlas:Platform,
+        owl:NamedIndividual ;
+    atlas:hasName "Agentic AI"@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( atlas:MaturityLevel atlas:Platform atlas:Tactic atlas:Technique ) .
+

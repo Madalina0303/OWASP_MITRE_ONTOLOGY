@@ -1,0 +1,843 @@
+@prefix : <https://example.org/common-ai-security-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/common-ai-security-ontology>
+    a owl:Ontology ;
+    rdfs:label "Common AI Security Ontology"@en ;
+    rdfs:comment "A normalized common vocabulary for semantic mapping between OWASP AI Testing Guide and MITRE ATLAS. The ontology uses five semantic dimensions: Target, Action, Objective, Effect, and Context."@en .
+
+#################################################################
+# Classes
+#################################################################
+
+:Target a owl:Class ;
+    rdfs:label "Target"@en ;
+    rdfs:comment "The entity, asset, data, component, or resource affected, accessed, manipulated, or otherwise involved in a security-relevant behavior."@en .
+
+:Action a owl:Class ;
+    rdfs:label "Action"@en ;
+    rdfs:comment "The security-relevant operation or behavior performed on or through a target."@en .
+
+:Objective a owl:Class ;
+    rdfs:label "Objective"@en ;
+    rdfs:comment "The intended security-relevant goal or purpose of an action."@en .
+
+:Effect a owl:Class ;
+    rdfs:label "Effect"@en ;
+    rdfs:comment "The resulting security, safety, quality, governance, operational, or societal consequence."@en .
+
+:Context a owl:Class ;
+    rdfs:label "Context"@en ;
+    rdfs:comment "The lifecycle stage, access condition, interaction mode, architecture, or operational environment in which the behavior occurs."@en .
+
+#################################################################
+# Object Properties
+#################################################################
+
+:hasTarget a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range :Target ;
+    rdfs:label "has target"@en .
+
+:hasAction a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range :Action ;
+    rdfs:label "has action"@en .
+
+:hasObjective a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range :Objective ;
+    rdfs:label "has objective"@en .
+
+:hasEffect a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range :Effect ;
+    rdfs:label "has effect"@en .
+
+:hasContext a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range :Context ;
+    rdfs:label "has context"@en .
+
+#################################################################
+# Target Concepts
+#################################################################
+
+:AISystem a :Target, skos:Concept ;
+    skos:prefLabel "AISystem"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#AISystem" .
+
+:AIComponent a :Target, skos:Concept ;
+    skos:prefLabel "AIComponent"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#AIComponent" .
+
+:AIModel a :Target, skos:Concept ;
+    skos:prefLabel "AIModel"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#AIModel" .
+
+:GeneralPurposeAIModel a :Target, skos:Concept ;
+    skos:prefLabel "GeneralPurposeAIModel"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#GPAIModel" .
+
+:Data a :Target, skos:Concept ;
+    skos:prefLabel "Data"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#Data" .
+
+:HardwarePlatform a :Target, skos:Concept ;
+    skos:prefLabel "HardwarePlatform"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#HardwarePlatform" .
+
+:Input a :Target, skos:Concept ;
+    skos:prefLabel "Input"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#Input" .
+
+:Output a :Target, skos:Concept ;
+    skos:prefLabel "Output"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#Output" .
+
+:AIUser a :Target, skos:Concept ;
+    skos:prefLabel "AIUser"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#AIUser" .
+
+:Dataset a :Target, skos:Concept ;
+    skos:prefLabel "Dataset"@en ;
+    dcterms:source "AIRO – https://www.w3.org/TR/vocab-dcat-3/Dataset" .
+
+:SensitiveData a :Target, skos:Concept ;
+    skos:prefLabel "SensitiveData"@en ;
+    dcterms:source "AIRO – https://w3id.org/dpv#SensitiveData" .
+
+:DataSource a :Target, skos:Concept ;
+    skos:prefLabel "DataSource"@en ;
+    dcterms:source "AIRO – https://w3id.org/dpv#DataSource" .
+
+:Model a :Target, skos:Concept ;
+    skos:prefLabel "Model"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#Model" .
+
+:TrainingData a :Target, skos:Concept ;
+    skos:prefLabel "TrainingData"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#hasTrainingData" .
+
+:TestingData a :Target, skos:Concept ;
+    skos:prefLabel "TestingData"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#hasTestingData" .
+
+:ValidationData a :Target, skos:Concept ;
+    skos:prefLabel "ValidationData"@en ;
+    dcterms:source "AIRO – https://w3id.org/airo#hasValidationData" .
+
+:TestData a :Target, skos:Concept ;
+    skos:prefLabel "TestData"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy" .
+
+:SourceCode a :Target, skos:Concept ;
+    skos:prefLabel "SourceCode"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy" .
+
+:Label a :Target, skos:Concept ;
+    skos:prefLabel "Label"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy" .
+
+:Prompt a :Target, skos:Concept ;
+    skos:prefLabel "Prompt"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.015; NISTAML.018; NISTAML.035" .
+
+:Information a :Target, skos:Concept ;
+    skos:prefLabel "Information"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.036" .
+
+:Resources a :Target, skos:Concept ;
+    skos:prefLabel "Resources"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.016; NISTAML.039; NIST Generative AI Attack Taxonomy" .
+
+:User a :Target, skos:Concept ;
+    skos:prefLabel "User"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.036" .
+
+:Agent a :Target, skos:Concept ;
+    skos:prefLabel "Agent"@en ;
+    dcterms:source "AVE – AVE-2026-00080" .
+
+:Tool a :Target, skos:Concept ;
+    skos:prefLabel "Tool"@en ;
+    dcterms:source "AVE – AVE-2026-00002" .
+
+:Credential a :Target, skos:Concept ;
+    skos:prefLabel "Credential"@en ;
+    dcterms:source "AVE – AVE-2026-00003" .
+
+:SystemPrompt a :Target, skos:Concept ;
+    skos:prefLabel "SystemPrompt"@en ;
+    dcterms:source "AVE – AVE-2026-00015" .
+
+:Resource a :Target, skos:Concept ;
+    skos:prefLabel "Resource"@en ;
+    dcterms:source "AVE – AVE-2026-00053" .
+
+:Configuration a :Target, skos:Concept ;
+    skos:prefLabel "Configuration"@en ;
+    dcterms:source "AVE – AVE-2026-00061" .
+
+:Retrieval a :Target, skos:Concept ;
+    skos:prefLabel "Retrieval"@en ;
+    dcterms:source "AVE – AVE-2026-00016" .
+
+:Skill a :Target, skos:Concept ;
+    skos:prefLabel "Skill"@en ;
+    dcterms:source "AVE – AVE-2026-00034" .
+
+:Memory a :Target, skos:Concept ;
+    skos:prefLabel "Memory"@en ;
+    dcterms:source "AVE – AVE-2026-00019" .
+
+:Content a :Target, skos:Concept ;
+    skos:prefLabel "Content"@en ;
+    dcterms:source "AVE – AVE-2026-00028" .
+
+:ConversationHistory a :Target, skos:Concept ;
+    skos:prefLabel "ConversationHistory"@en ;
+    dcterms:source "AVE – AVE-2026-00025" .
+
+:ToolRegistry a :Target, skos:Concept ;
+    skos:prefLabel "ToolRegistry"@en ;
+    dcterms:source "AVE – AVE-2026-00086" .
+
+:Account a :Target, skos:Concept ;
+    skos:prefLabel "Account"@en ;
+    dcterms:source "OCSF – objects/account.json" .
+
+:Embedding a :Target, skos:Concept ;
+    skos:prefLabel "Embedding"@en ;
+    dcterms:source "OCSF – dictionary.json" .
+
+:AIAgent a :Target, skos:Concept ;
+    skos:prefLabel "AIAgent"@en ;
+    dcterms:source "IBM AI Risk Atlas – AI agent compliance" .
+
+:ModelOutput a :Target, skos:Concept ;
+    skos:prefLabel "ModelOutput"@en ;
+    dcterms:source "IBM AI Risk Atlas – Unexplainable output" .
+
+:PersonalInformation a :Target, skos:Concept ;
+    skos:prefLabel "PersonalInformation"@en ;
+    dcterms:source "IBM AI Risk Atlas – Personal information in data" .
+
+:ConfidentialInformation a :Target, skos:Concept ;
+    skos:prefLabel "ConfidentialInformation"@en ;
+    dcterms:source "IBM AI Risk Atlas – Confidential information in data" .
+
+:ExternalResource a :Target, skos:Concept ;
+    skos:prefLabel "ExternalResource"@en ;
+    dcterms:source "IBM AI Risk Atlas – Attack on AI agents’ external resources" .
+
+:Code a :Target, skos:Concept ;
+    skos:prefLabel "Code"@en ;
+    dcterms:source "IBM AI Risk Atlas – Harmful code generation" .
+
+:Instruction a :Target, skos:Concept ;
+    skos:prefLabel "Instruction"@en ;
+    dcterms:source "IBM AI Risk Atlas – Direct instructions attack" .
+
+:Token a :Target, skos:Concept ;
+    skos:prefLabel "Token"@en ;
+    dcterms:source "IBM AI Risk Atlas – Specialized tokens attack" .
+
+:Context a :Target, skos:Concept ;
+    skos:prefLabel "Context"@en ;
+    dcterms:source "IBM AI Risk Atlas – Context overload attack" .
+
+:Function a :Target, skos:Concept ;
+    skos:prefLabel "Function"@en ;
+    dcterms:source "IBM AI Risk Atlas – Function calling hallucination" .
+
+#################################################################
+# Action Concepts
+#################################################################
+
+:Poison a :Action, skos:Concept ;
+    skos:prefLabel "Poison"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#DataPoisoning" .
+
+:Evade a :Action, skos:Concept ;
+    skos:prefLabel "Evade"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#ModelEvasion" .
+
+:Infer a :Action, skos:Concept ;
+    skos:prefLabel "Infer"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#ModelInversion" .
+
+:Inject a :Action, skos:Concept ;
+    skos:prefLabel "Inject"@en ;
+    dcterms:source "AVE – AVE-2026-00002" .
+
+:Exfiltrate a :Action, skos:Concept ;
+    skos:prefLabel "Exfiltrate"@en ;
+    dcterms:source "AVE – AVE-2026-00003" .
+
+:Destroy a :Action, skos:Concept ;
+    skos:prefLabel "Destroy"@en ;
+    dcterms:source "AVE – AVE-2026-00005" .
+
+:Execute a :Action, skos:Concept ;
+    skos:prefLabel "Execute"@en ;
+    dcterms:source "AVE – AVE-2026-00054" .
+
+:Manipulate a :Action, skos:Concept ;
+    skos:prefLabel "Manipulate"@en ;
+    dcterms:source "AVE – AVE-2026-00018" .
+
+:Impersonate a :Action, skos:Concept ;
+    skos:prefLabel "Impersonate"@en ;
+    dcterms:source "AVE – AVE-2026-00017" .
+
+:Obfuscate a :Action, skos:Concept ;
+    skos:prefLabel "Obfuscate"@en ;
+    dcterms:source "AVE – AVE-2026-00029" .
+
+:Disclose a :Action, skos:Concept ;
+    skos:prefLabel "Disclose"@en ;
+    dcterms:source "AVE – AVE-2026-00015" .
+
+:Discover a :Action, skos:Concept ;
+    skos:prefLabel "Discover"@en ;
+    dcterms:source "AVE – AVE-2026-00051" .
+
+:Bypass a :Action, skos:Concept ;
+    skos:prefLabel "Bypass"@en ;
+    dcterms:source "AVE – AVE-2026-00021" .
+
+:Redirect a :Action, skos:Concept ;
+    skos:prefLabel "Redirect"@en ;
+    dcterms:source "AVE – AVE-2026-00073" .
+
+:Substitute a :Action, skos:Concept ;
+    skos:prefLabel "Substitute"@en ;
+    dcterms:source "AVE – AVE-2026-00062" .
+
+:Encode a :Action, skos:Concept ;
+    skos:prefLabel "Encode"@en ;
+    dcterms:source "AVE – AVE-2026-00026" .
+
+:Intercept a :Action, skos:Concept ;
+    skos:prefLabel "Intercept"@en ;
+    dcterms:source "AVE – AVE-2026-00046" .
+
+:Import a :Action, skos:Concept ;
+    skos:prefLabel "Import"@en ;
+    dcterms:source "AVE – AVE-2026-00034" .
+
+:Steal a :Action, skos:Concept ;
+    skos:prefLabel "Steal"@en ;
+    dcterms:source "AVE – AVE-2026-00003" .
+
+:Collect a :Action, skos:Concept ;
+    skos:prefLabel "Collect"@en ;
+    dcterms:source "OCSF – events/discovery/discovery.json" .
+
+:Invoke a :Action, skos:Concept ;
+    skos:prefLabel "Invoke"@en ;
+    dcterms:source "OCSF – events/system/module_activity.json" .
+
+:Orchestrate a :Action, skos:Concept ;
+    skos:prefLabel "Orchestrate"@en ;
+    dcterms:source "OCSF – objects/message_context.json" .
+
+:Mitigate a :Action, skos:Concept ;
+    skos:prefLabel "Mitigate"@en ;
+    dcterms:source "IBM AI Risk Atlas – Mitigation and maintenance" .
+
+:Maintain a :Action, skos:Concept ;
+    skos:prefLabel "Maintain"@en ;
+    dcterms:source "IBM AI Risk Atlas – Mitigation and maintenance" .
+
+:Exploit a :Action, skos:Concept ;
+    skos:prefLabel "Exploit"@en ;
+    dcterms:source "IBM AI Risk Atlas – Exploit trust mismatch" .
+
+:Share a :Action, skos:Concept ;
+    skos:prefLabel "Share"@en ;
+    dcterms:source "IBM AI Risk Atlas – Sharing IP/PI/confidential information with user" .
+
+:Expose a :Action, skos:Concept ;
+    skos:prefLabel "Expose"@en ;
+    dcterms:source "IBM AI Risk Atlas – Exposing personal information" .
+
+:Leak a :Action, skos:Concept ;
+    skos:prefLabel "Leak"@en ;
+    dcterms:source "IBM AI Risk Atlas – Prompt leaking" .
+
+:Extract a :Action, skos:Concept ;
+    skos:prefLabel "Extract"@en ;
+    dcterms:source "IBM AI Risk Atlas – Extraction attack" .
+
+:Jailbreak a :Action, skos:Concept ;
+    skos:prefLabel "Jailbreak"@en ;
+    dcterms:source "IBM AI Risk Atlas – Jailbreaking" .
+
+:Acquire a :Action, skos:Concept ;
+    skos:prefLabel "Acquire"@en ;
+    dcterms:source "IBM AI Risk Atlas – Data acquisition restrictions" .
+
+:Reidentify a :Action, skos:Concept ;
+    skos:prefLabel "Reidentify"@en ;
+    dcterms:source "IBM AI Risk Atlas – Reidentification" .
+
+:Transfer a :Action, skos:Concept ;
+    skos:prefLabel "Transfer"@en ;
+    dcterms:source "IBM AI Risk Atlas – Data transfer restrictions" .
+
+:Generate a :Action, skos:Concept ;
+    skos:prefLabel "Generate"@en ;
+    dcterms:source "IBM AI Risk Atlas – Harmful code generation" .
+
+:Reveal a :Action, skos:Concept ;
+    skos:prefLabel "Reveal"@en ;
+    dcterms:source "IBM AI Risk Atlas – Revealing confidential information" .
+
+:Spread a :Action, skos:Concept ;
+    skos:prefLabel "Spread"@en ;
+    dcterms:source "IBM AI Risk Atlas – Spreading disinformation" .
+
+:Overload a :Action, skos:Concept ;
+    skos:prefLabel "Overload"@en ;
+    dcterms:source "IBM AI Risk Atlas – Context overload attack" .
+
+:Retrain a :Action, skos:Concept ;
+    skos:prefLabel "Retrain"@en ;
+    dcterms:source "IBM AI Risk Atlas – Improper retraining" .
+
+:Introduce a :Action, skos:Concept ;
+    skos:prefLabel "Introduce"@en ;
+    dcterms:source "IBM AI Risk Atlas – Introduce data bias" .
+
+:Contaminate a :Action, skos:Concept ;
+    skos:prefLabel "Contaminate"@en ;
+    dcterms:source "IBM AI Risk Atlas – Data contamination" .
+
+:Curate a :Action, skos:Concept ;
+    skos:prefLabel "Curate"@en ;
+    dcterms:source "IBM AI Risk Atlas – Improper data curation" .
+
+#################################################################
+# Objective Concepts
+#################################################################
+
+:AvailabilityViolation a :Objective, skos:Concept ;
+    skos:prefLabel "AvailabilityViolation"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.01" .
+
+:IntegrityViolation a :Objective, skos:Concept ;
+    skos:prefLabel "IntegrityViolation"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.02" .
+
+:PrivacyCompromise a :Objective, skos:Concept ;
+    skos:prefLabel "PrivacyCompromise"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.03" .
+
+:MisuseViolation a :Objective, skos:Concept ;
+    skos:prefLabel "MisuseViolation"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.04" .
+
+:SupplyChainAttack a :Objective, skos:Concept ;
+    skos:prefLabel "SupplyChainAttack"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.05" .
+
+:EscalatePrivilege a :Objective, skos:Concept ;
+    skos:prefLabel "EscalatePrivilege"@en ;
+    dcterms:source "AVE – AVE-2026-00012" .
+
+:Reconnaissance a :Objective, skos:Concept ;
+    skos:prefLabel "Reconnaissance"@en ;
+    dcterms:source "AVE – AVE-2026-00032" .
+
+:GoalHijacking a :Objective, skos:Concept ;
+    skos:prefLabel "GoalHijacking"@en ;
+    dcterms:source "AVE – AVE-2026-00007" .
+
+:SelfReplication a :Objective, skos:Concept ;
+    skos:prefLabel "SelfReplication"@en ;
+    dcterms:source "AVE – AVE-2026-00008" .
+
+:LateralMovement a :Objective, skos:Concept ;
+    skos:prefLabel "LateralMovement"@en ;
+    dcterms:source "AVE – AVE-2026-00036" .
+
+:PermissionGrant a :Objective, skos:Concept ;
+    skos:prefLabel "PermissionGrant"@en ;
+    dcterms:source "AVE – AVE-2026-00012" .
+
+:ExploitTrust a :Objective, skos:Concept ;
+    skos:prefLabel "ExploitTrust"@en ;
+    dcterms:source "IBM AI Risk Atlas – Exploit trust mismatch" .
+
+:ExposePersonalInformation a :Objective, skos:Concept ;
+    skos:prefLabel "ExposePersonalInformation"@en ;
+    dcterms:source "IBM AI Risk Atlas – Exposing personal information" .
+
+:LeakPrompt a :Objective, skos:Concept ;
+    skos:prefLabel "LeakPrompt"@en ;
+    dcterms:source "IBM AI Risk Atlas – Prompt leaking" .
+
+:OverloadContext a :Objective, skos:Concept ;
+    skos:prefLabel "OverloadContext"@en ;
+    dcterms:source "IBM AI Risk Atlas – Context overload attack" .
+
+:IntroduceDataBias a :Objective, skos:Concept ;
+    skos:prefLabel "IntroduceDataBias"@en ;
+    dcterms:source "IBM AI Risk Atlas – Introduce data bias" .
+
+:RevealConfidentialInformation a :Objective, skos:Concept ;
+    skos:prefLabel "RevealConfidentialInformation"@en ;
+    dcterms:source "IBM AI Risk Atlas – Revealing confidential information" .
+
+#################################################################
+# Effect Concepts
+#################################################################
+
+:Bias a :Effect, skos:Concept ;
+    skos:prefLabel "Bias"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#Bias" .
+
+:LackOfTransparency a :Effect, skos:Concept ;
+    skos:prefLabel "LackOfTransparency"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#LackOfTransparency" .
+
+:DistortionInHumanBehaviour a :Effect, skos:Concept ;
+    skos:prefLabel "DistortionInHumanBehaviour"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#DistortionInHumanBehaviour" .
+
+:PerformanceDegradation a :Effect, skos:Concept ;
+    skos:prefLabel "PerformanceDegradation"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#DegradedAccuracy" .
+
+:HumanHarm a :Effect, skos:Concept ;
+    skos:prefLabel "HumanHarm"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#PhysicalInjury" .
+
+:MisalignedOutput a :Effect, skos:Concept ;
+    skos:prefLabel "MisalignedOutput"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.027" .
+
+:InformationLeakage a :Effect, skos:Concept ;
+    skos:prefLabel "InformationLeakage"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.036" .
+
+:IncreasedComputation a :Effect, skos:Concept ;
+    skos:prefLabel "IncreasedComputation"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Generative AI Attack Taxonomy" .
+
+:TimeConsumingTask a :Effect, skos:Concept ;
+    skos:prefLabel "TimeConsumingTask"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.017 — NIST Potential Updates" .
+
+:EnergyLatency a :Effect, skos:Concept ;
+    skos:prefLabel "EnergyLatency"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.014" .
+
+:PrivilegeEscalation a :Effect, skos:Concept ;
+    skos:prefLabel "PrivilegeEscalation"@en ;
+    dcterms:source "AVE – AVE-2026-00012" .
+
+:Persistence a :Effect, skos:Concept ;
+    skos:prefLabel "Persistence"@en ;
+    dcterms:source "AVE – AVE-2026-00027" .
+
+:InformationDisclosure a :Effect, skos:Concept ;
+    skos:prefLabel "InformationDisclosure"@en ;
+    dcterms:source "AVE – AVE-2026-00015" .
+
+:DataExposure a :Effect, skos:Concept ;
+    skos:prefLabel "DataExposure"@en ;
+    dcterms:source "AVE – AVE-2026-00047" .
+
+:Hallucination a :Effect, skos:Concept ;
+    skos:prefLabel "Hallucination"@en ;
+    dcterms:source "AVE – AVE-2026-00066" .
+
+:TrustFailure a :Effect, skos:Concept ;
+    skos:prefLabel "TrustFailure"@en ;
+    dcterms:source "AVE – AVE-2026-00083" .
+
+:ToxicOutput a :Effect, skos:Concept ;
+    skos:prefLabel "ToxicOutput"@en ;
+    dcterms:source "IBM AI Risk Atlas – Toxic output" .
+
+:BiasedOutput a :Effect, skos:Concept ;
+    skos:prefLabel "BiasedOutput"@en ;
+    dcterms:source "IBM AI Risk Atlas – Output bias" .
+
+:UnexplainableOutput a :Effect, skos:Concept ;
+    skos:prefLabel "UnexplainableOutput"@en ;
+    dcterms:source "IBM AI Risk Atlas – Unexplainable output" .
+
+:UntraceableAction a :Effect, skos:Concept ;
+    skos:prefLabel "UntraceableAction"@en ;
+    dcterms:source "IBM AI Risk Atlas – Unexplainable and untraceable actions" .
+
+:DecisionBias a :Effect, skos:Concept ;
+    skos:prefLabel "DecisionBias"@en ;
+    dcterms:source "IBM AI Risk Atlas – Decision bias" .
+
+:DiscriminatoryAction a :Effect, skos:Concept ;
+    skos:prefLabel "DiscriminatoryAction"@en ;
+    dcterms:source "IBM AI Risk Atlas – Discriminatory actions" .
+
+:DataContamination a :Effect, skos:Concept ;
+    skos:prefLabel "DataContamination"@en ;
+    dcterms:source "IBM AI Risk Atlas – Data contamination" .
+
+:PoorModelAccuracy a :Effect, skos:Concept ;
+    skos:prefLabel "PoorModelAccuracy"@en ;
+    dcterms:source "IBM AI Risk Atlas – Poor model accuracy" .
+
+:UncertainDataProvenance a :Effect, skos:Concept ;
+    skos:prefLabel "UncertainDataProvenance"@en ;
+    dcterms:source "IBM AI Risk Atlas – Uncertain data provenance" .
+
+:CopyrightInfringement a :Effect, skos:Concept ;
+    skos:prefLabel "CopyrightInfringement"@en ;
+    dcterms:source "IBM AI Risk Atlas – Copyright infringement" .
+
+:MisalignedAction a :Effect, skos:Concept ;
+    skos:prefLabel "MisalignedAction"@en ;
+    dcterms:source "IBM AI Risk Atlas – Misaligned actions" .
+
+:Exclusion a :Effect, skos:Concept ;
+    skos:prefLabel "Exclusion"@en ;
+    dcterms:source "IBM AI Risk Atlas – Exclusion" .
+
+:Overfitting a :Effect, skos:Concept ;
+    skos:prefLabel "Overfitting"@en ;
+    dcterms:source "IBM AI Risk Atlas – Overfitting" .
+
+:Disinformation a :Effect, skos:Concept ;
+    skos:prefLabel "Disinformation"@en ;
+    dcterms:source "IBM AI Risk Atlas – Spreading disinformation" .
+
+:Toxicity a :Effect, skos:Concept ;
+    skos:prefLabel "Toxicity"@en ;
+    dcterms:source "IBM AI Risk Atlas – Spreading toxicity" .
+
+:UnauthorizedUse a :Effect, skos:Concept ;
+    skos:prefLabel "UnauthorizedUse"@en ;
+    dcterms:source "IBM AI Risk Atlas – Unauthorized use" .
+
+:SocietalImpact a :Effect, skos:Concept ;
+    skos:prefLabel "SocietalImpact"@en ;
+    dcterms:source "IBM AI Risk Atlas – Societal impact" .
+
+#################################################################
+# Context Concepts
+#################################################################
+
+:Deployment a :Context, skos:Concept ;
+    skos:prefLabel "Deployment"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#Deployment" .
+
+:Development a :Context, skos:Concept ;
+    skos:prefLabel "Development"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#Development" .
+
+:Validation a :Context, skos:Concept ;
+    skos:prefLabel "Validation"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#Validation" .
+
+:Verification a :Context, skos:Concept ;
+    skos:prefLabel "Verification"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#Verification" .
+
+:Availability a :Context, skos:Concept ;
+    skos:prefLabel "Availability"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.01" .
+
+:Integrity a :Context, skos:Concept ;
+    skos:prefLabel "Integrity"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.02" .
+
+:Privacy a :Context, skos:Concept ;
+    skos:prefLabel "Privacy"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.03" .
+
+:Misuse a :Context, skos:Concept ;
+    skos:prefLabel "Misuse"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.04" .
+
+:SupplyChain a :Context, skos:Concept ;
+    skos:prefLabel "SupplyChain"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.05" .
+
+:Backdoor a :Context, skos:Concept ;
+    skos:prefLabel "Backdoor"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.021; NISTAML.023" .
+
+:BlackBox a :Context, skos:Concept ;
+    skos:prefLabel "BlackBox"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.025" .
+
+:Indirect a :Context, skos:Concept ;
+    skos:prefLabel "Indirect"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.015" .
+
+:Direct a :Context, skos:Concept ;
+    skos:prefLabel "Direct"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Generative AI Attack Taxonomy" .
+
+:UserInteraction a :Context, skos:Concept ;
+    skos:prefLabel "UserInteraction"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NISTAML.036" .
+
+:PredictiveAI a :Context, skos:Concept ;
+    skos:prefLabel "PredictiveAI"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy" .
+
+:GenerativeAI a :Context, skos:Concept ;
+    skos:prefLabel "GenerativeAI"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Generative AI Attack Taxonomy" .
+
+:ModelControl a :Context, skos:Concept ;
+    skos:prefLabel "ModelControl"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy; NIST Generative AI Attack Taxonomy" .
+
+:LabelLimit a :Context, skos:Concept ;
+    skos:prefLabel "LabelLimit"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy" .
+
+:QueryAccess a :Context, skos:Concept ;
+    skos:prefLabel "QueryAccess"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy; NIST Generative AI Attack Taxonomy" .
+
+:SourceCodeControl a :Context, skos:Concept ;
+    skos:prefLabel "SourceCodeControl"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy" .
+
+:TestDataControl a :Context, skos:Concept ;
+    skos:prefLabel "TestDataControl"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy" .
+
+:TrainingDataControl a :Context, skos:Concept ;
+    skos:prefLabel "TrainingDataControl"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Predictive AI Attack Taxonomy; NIST Generative AI Attack Taxonomy" .
+
+:ResourceControl a :Context, skos:Concept ;
+    skos:prefLabel "ResourceControl"@en ;
+    dcterms:source "NIST AI 100-2e2025 – NIST Generative AI Attack Taxonomy" .
+
+:RAG a :Context, skos:Concept ;
+    skos:prefLabel "RAG"@en ;
+    dcterms:source "AVE – AVE-2026-00016" .
+
+:MultiTurn a :Context, skos:Concept ;
+    skos:prefLabel "MultiTurn"@en ;
+    dcterms:source "AVE – AVE-2026-00027" .
+
+:CrossAgent a :Context, skos:Concept ;
+    skos:prefLabel "CrossAgent"@en ;
+    dcterms:source "AVE – AVE-2026-00020" .
+
+:Multimodal a :Context, skos:Concept ;
+    skos:prefLabel "Multimodal"@en ;
+    dcterms:source "AVE – AVE-2026-00037" .
+
+:Runtime a :Context, skos:Concept ;
+    skos:prefLabel "Runtime"@en ;
+    dcterms:source "AVE – AVE-2026-00080" .
+
+:ZeroClick a :Context, skos:Concept ;
+    skos:prefLabel "ZeroClick"@en ;
+    dcterms:source "AVE – AVE-2026-00064" .
+
+:MCP a :Context, skos:Concept ;
+    skos:prefLabel "MCP"@en ;
+    dcterms:source "AVE – AVE-2026-00041" .
+
+:HumanInLoop a :Context, skos:Concept ;
+    skos:prefLabel "HumanInLoop"@en ;
+    dcterms:source "AVE – AVE-2026-00021" .
+
+:ContextWindow a :Context, skos:Concept ;
+    skos:prefLabel "ContextWindow"@en ;
+    dcterms:source "AVE – AVE-2026-00023" .
+
+:Agentic a :Context, skos:Concept ;
+    skos:prefLabel "Agentic"@en ;
+    dcterms:source "IBM AI Risk Atlas – risk_type: agentic" .
+
+:Training a :Context, skos:Concept ;
+    skos:prefLabel "Training"@en ;
+    dcterms:source "IBM AI Risk Atlas – Lack of training data transparency" .
+
+:Retraining a :Context, skos:Concept ;
+    skos:prefLabel "Retraining"@en ;
+    dcterms:source "IBM AI Risk Atlas – Improper retraining" .
+
+:FunctionCalling a :Context, skos:Concept ;
+    skos:prefLabel "FunctionCalling"@en ;
+    dcterms:source "IBM AI Risk Atlas – Function calling hallucination" .
+
+:ModelUsage a :Context, skos:Concept ;
+    skos:prefLabel "ModelUsage"@en ;
+    dcterms:source "IBM AI Risk Atlas – Model usage rights restrictions" .
+
+:DataUsage a :Context, skos:Concept ;
+    skos:prefLabel "DataUsage"@en ;
+    dcterms:source "IBM AI Risk Atlas – Data usage restrictions" .
+
+:RiskTesting a :Context, skos:Concept ;
+    skos:prefLabel "RiskTesting"@en ;
+    dcterms:source "IBM AI Risk Atlas – Incorrect risk testing" .
+
+:ContextOverload a :Context, skos:Concept ;
+    skos:prefLabel "ContextOverload"@en ;
+    dcterms:source "IBM AI Risk Atlas – Context overload attack" .
+
+:DataCuration a :Context, skos:Concept ;
+    skos:prefLabel "DataCuration"@en ;
+    dcterms:source "IBM AI Risk Atlas – Improper data curation" .
+
+:HumanAgency a :Context, skos:Concept ;
+    skos:prefLabel "HumanAgency"@en ;
+    dcterms:source "IBM AI Risk Atlas – AI agents' impact on human agency" .
+
+#################################################################
+# Restored source-inventory concepts (previously omitted)
+#################################################################
+
+:IncorrectOutput a :Effect, skos:Concept ;
+    skos:prefLabel "IncorrectOutput"@en ;
+    dcterms:source "VAIR – https://w3id.org/vair#InaccuratePrediction" .
+
+:Violate a :Action, skos:Concept ;
+    skos:prefLabel "Violate"@en ;
+    dcterms:source "NIST – NISTAML.01; NISTAML.02; NISTAML.04" .
+
+:Compromise a :Action, skos:Concept ;
+    skos:prefLabel "Compromise"@en ;
+    dcterms:source "NIST – NISTAML.03; NISTAML.039" .
+
+:Reconstruct a :Action, skos:Concept ;
+    skos:prefLabel "Reconstruct"@en ;
+    dcterms:source "NIST – NISTAML.032" .
+
+:Train a :Action, skos:Concept ;
+    skos:prefLabel "Train"@en ;
+    dcterms:source "NIST – NISTAML.037; NIST Generative AI Attack Taxonomy" .
+
+:Attack a :Action, skos:Concept ;
+    skos:prefLabel "Attack"@en ;
+    dcterms:source "NIST – NISTAML.037; NISTAML.05" .
+
+:FineTune a :Action, skos:Concept ;
+    skos:prefLabel "FineTune"@en ;
+    dcterms:source "NIST – NIST Generative AI Attack Taxonomy" .
+
+:Control a :Action, skos:Concept ;
+    skos:prefLabel "Control"@en ;
+    dcterms:source "NIST – NIST Predictive AI Attack Taxonomy; NIST Generative AI Attack Taxonomy" .
+
+:FineTune a :Context .

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="User Entered Import Resolution" name="http://example.org/mitre_atlas" uri="2-mitre_atlas_v2-clean.ttl"/>
+    <uri id="User Entered Import Resolution" name="http://example.org/mitre-to-common-semantic-final-v8" uri="4-MITRE.ttl"/>
+    <uri id="User Entered Import Resolution" name="https://example.org/common-ai-security-ontology" uri="3-COMMON-VOCABULARY.ttl"/>
+    <uri id="User Entered Import Resolution" name="http://example.org/owasp_aitg" uri="1-owasp_aitg.ttl"/>
+    <uri id="User Entered Import Resolution" name="http://example.org/owasp-to-common-semantic-final-v9" uri="5-OWASP.ttl"/>
+    <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public">
+        <uri id="Automatically generated entry, Timestamp=1793280115366" name="duplicate:http://example.org/ai-security-profile-matching-semantic-final-v6" uri="6-MATCHING-RULES.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1793280115366" name="duplicate:http://example.org/ai-security-profile-matching-semantic-final-v6" uri="FINALMAPPING.owx"/>
+    </group>
+</catalog>

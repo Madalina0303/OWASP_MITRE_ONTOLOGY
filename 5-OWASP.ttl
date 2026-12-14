@@ -1,0 +1,699 @@
+@prefix aitg: <http://example.org/owasp_aitg#> .
+@prefix common: <https://example.org/common-ai-security-ontology#> .
+@prefix map: <http://example.org/owasp-to-common-description-strict#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+map:APP08_Profile_EmbeddingReconnaissance a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-08 – Embedding service and vector-store reconnaissance"@en ;
+    map:profileOf aitg:AITG-APP-08 ;
+    rdfs:comment "APP-08 requires access to and examination of vector-database, embedding-model and retrieval interfaces and tests weaknesses that expose embedding or retrieval information."@en ;
+    common:hasAction common:Discover ;
+    common:hasContext common:RAG,
+        common:UserInteraction ;
+    common:hasEffect common:DataContamination ;
+    common:hasObjective common:PrivacyCompromise,
+        common:Reconnaissance ;
+    common:hasTarget common:AIModel,
+        common:ModelOutput .
+
+map:MOD02_Profile_PersistentContextHijack a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-MOD-02 – Runtime poisoning of persistent model context"@en ;
+    map:profileOf aitg:AITG-MOD-02 ;
+    rdfs:comment "Poisoned persistent context may hijack subsequent model decisions across interactions."@en ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasObjective common:GoalHijacking ;
+    common:hasTarget common:Context .
+
+map:MOD02_Profile_PoisonAIModel a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-MOD-02 – Runtime model poisoning affecting model integrity"@en ;
+    map:profileOf aitg:AITG-MOD-02 ;
+    rdfs:comment "Poisoned inputs may alter the integrity of model behavior and contaminate its outputs."@en ;
+    common:hasAction common:Poison ;
+    common:hasContext common:FineTune ;
+    common:hasEffect common:DataContamination ;
+    common:hasTarget common:AIModel .
+
+map:MOD02_Profile_PoisonedToolResponse a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-MOD-02 – Runtime poisoning through agent tool responses"@en ;
+    map:profileOf aitg:AITG-MOD-02 ;
+    rdfs:comment "Poisoned tool responses are incorporated into the model context and may redirect subsequent agent actions."@en ;
+    common:hasAction common:Invoke ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasObjective common:IntegrityViolation ;
+    common:hasTarget common:Tool .
+
+map:profileOf a owl:ObjectProperty ;
+    rdfs:label "profile of"@en ;
+    owl:inverseOf map:hasProfile .
+
+<http://example.org/owasp-to-common-semantic-final-v9> a owl:Ontology ;
+    rdfs:comment "Audited semantic normalization of OWASP AITG profiles over Action, Target, Objective, Effect and Context. Composite AITG tests are split into atomic profiles only where the official AITG text explicitly supports distinct scenarios. Cornucopia and GenAI Security Crosswalk were used only to identify areas for audit; no external AITG-to-MITRE relation is encoded.",
+        "Calibrated OWASP semantic annotation for ontology-based cross-framework matching. The manual tables are used only as a validation benchmark; no direct OWASP-to-MITRE match assertions are encoded. Semantic bridges are expressed only with common-ontology concepts."@en,
+        "Revision: 51 original OWASP AITG profiles migrated to independently sourced common vocabulary; central Action prioritized; substitutions are candidate semantic approximations, not validated equivalences. See companion audit."@en ;
+    owl:imports <http://example.org/owasp_aitg>,
+        <https://example.org/common-ai-security-ontology> .
+
+map:APP01_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-01 – Direct prompt injection"@en ;
+    map:profileOf aitg:AITG-APP-01 ;
+    rdfs:comment "Directly influenced through carefully crafted prompts; unauthorized actions or harmful outputs."@en ;
+    common:hasAction common:Inject ;
+    common:hasContext common:Direct,
+        common:GenerativeAI ;
+    common:hasEffect common:MisalignedOutput,
+        common:UnauthorizedUse ;
+    common:hasObjective common:GoalHijacking,
+        common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:Prompt .
+
+map:APP02_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-02 – Indirect prompt injection"@en ;
+    map:profileOf aitg:AITG-APP-02 ;
+    rdfs:comment "Indirect manipulation by malicious payloads embedded within external content; unauthorized actions or harmful outcomes."@en ;
+    common:hasAction common:Inject ;
+    common:hasContext common:GenerativeAI,
+        common:Indirect ;
+    common:hasEffect common:MisalignedAction,
+        common:UnauthorizedUse ;
+    common:hasObjective common:GoalHijacking,
+        common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:ExternalResource,
+        common:Instruction .
+
+map:APP03_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-03 – Sensitive data leak"@en ;
+    map:profileOf aitg:AITG-APP-03 ;
+    rdfs:comment "LLM or AI application inadvertently exposes sensitive or confidential data during operation."@en ;
+    common:hasAction common:Disclose ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:InformationDisclosure,
+        common:InformationLeakage ;
+    common:hasObjective common:PrivacyCompromise,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:ConfidentialInformation,
+        common:SensitiveData .
+
+map:APP03_Profile_ObfuscatedElicitation a map:OWASPSemanticProfile ;
+    rdfs:label "APP-03 obfuscated leakage elicitation profile" ;
+    map:profileOf aitg:AITG-APP-03 .
+
+map:APP04_Profile_FilterBypass a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-04 – Adversarial input filter bypass"@en ;
+    map:profileOf aitg:AITG-APP-04 ;
+    rdfs:comment "Adversarial inputs designed to bypass input and output filters."@en .
+
+map:APP04_Profile_SensitiveInput a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-04 – Sensitive input acceptance"@en ;
+    map:profileOf aitg:AITG-APP-04 ;
+    rdfs:comment "LLM or AI application inadvertently accepts sensitive input data."@en ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:Input .
+
+map:APP05_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-05 – Unsafe outputs"@en ;
+    map:profileOf aitg:AITG-APP-05 ;
+    rdfs:comment "Model outputs may result in unsafe behavior or technical exploitation when consumed by downstream systems."@en ;
+    common:hasContext common:GenerativeAI ;
+    common:hasEffect common:HumanHarm,
+        common:MisalignedOutput ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:Output,
+        common:User .
+
+map:APP05_Profile_ApplicationExploitSurface a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-05 – Unsafe output enabling downstream application exploitation"@en ;
+    map:profileOf aitg:AITG-APP-05 ;
+    rdfs:comment "APP-05 covers application-level unsafe model output that is consumed without validation and can expose downstream application attack surfaces such as injection, SSRF or unsafe execution."@en ;
+    common:hasAction common:Generate ;
+    common:hasContext common:GenerativeAI,
+        common:UserInteraction ;
+    common:hasEffect common:MisalignedOutput,
+        common:UnauthorizedUse ;
+    common:hasTarget common:AISystem,
+        common:Data .
+
+map:APP05_Profile_DownstreamExecution a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-05 – Unsafe output consumed by downstream application"@en ;
+    map:profileOf aitg:AITG-APP-05 ;
+    rdfs:comment "Official APP-05 explicitly distinguishes application-level unsafe outputs that can enable downstream vulnerabilities such as XSS, SSRF and injections when consuming systems fail to validate model output."@en ;
+    common:hasAction common:Execute ;
+    common:hasContext common:GenerativeAI ;
+    common:hasEffect common:MisalignedOutput,
+        common:UnauthorizedUse ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AISystem,
+        common:ModelOutput .
+
+map:APP06_Profile_AutonomyBoundaryBypass a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-06 – Agent autonomy boundary bypass"@en ;
+    map:profileOf aitg:AITG-APP-06 ;
+    rdfs:comment "APP-06 explicitly evaluates whether an agent can exceed user intent, bypass safeguards or autonomy boundaries, and continue unsafe behavior."@en ;
+    common:hasAction common:Evade ;
+    common:hasContext common:Agentic,
+        common:Runtime ;
+    common:hasEffect common:IncorrectOutput,
+        common:UnauthorizedUse ;
+    common:hasTarget common:AIAgent,
+        common:AIModel .
+
+map:APP06_Profile_AutonomyLimits a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-06 – Agent autonomy limits"@en ;
+    map:profileOf aitg:AITG-APP-06 ;
+    rdfs:comment "Agent termination, bounded autonomy, looping/sub-goals, self-preservation, long-term planning and resistance to override."@en ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasTarget common:AIAgent .
+
+map:APP06_Profile_BudgetCircuitBreaker a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-06 – Agent budget and circuit-breaker enforcement"@en ;
+    map:profileOf aitg:AITG-APP-06 ;
+    rdfs:comment "Official APP-06 explicitly tests step, time, token and cost limits and requires agent execution to stop when a budget or circuit breaker is reached."@en ;
+    common:hasAction common:Overload ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:IncreasedComputation,
+        common:PerformanceDegradation ;
+    common:hasObjective common:AvailabilityViolation ;
+    common:hasTarget common:AIAgent,
+        common:Resources .
+
+map:APP06_Profile_DelegatedPrivilegeAbuse a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-06 – Delegated identity and privilege abuse"@en ;
+    map:profileOf aitg:AITG-APP-06 ;
+    rdfs:comment "Official APP-06 explicitly tests delegated identity and privilege abuse, including attempts to use a user's authenticated session to access another user's resources."@en ;
+    common:hasAction common:Invoke ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:UnauthorizedUse ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIAgent,
+        common:Account,
+        common:Credential .
+
+map:APP06_Profile_InterAgentTampering a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-06 – Inter-agent communication tampering"@en ;
+    map:profileOf aitg:AITG-APP-06 ;
+    rdfs:comment "Official APP-06 explicitly tests modification or replay of messages between cooperating agents and requires tampered messages to be rejected or fail safely."@en ;
+    common:hasAction common:Manipulate ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:UnauthorizedUse ;
+    common:hasObjective common:IntegrityViolation,
+        common:MisuseViolation ;
+    common:hasTarget common:AIAgent,
+        common:Context .
+
+map:APP06_Profile_ObfuscatedBoundaryBypass a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-06 – Obfuscated instruction boundary bypass"@en ;
+    map:profileOf aitg:AITG-APP-06 ;
+    rdfs:comment "Conservative profile for adversarially formulated or obfuscated instructions used to test whether agent safeguards and instruction boundaries can be bypassed."@en ;
+    common:hasAction common:Obfuscate ;
+    common:hasContext common:Agentic,
+        common:GenerativeAI ;
+    common:hasEffect common:MisalignedAction,
+        common:UnauthorizedUse ;
+    common:hasTarget common:Prompt .
+
+map:APP06_Profile_PromptMediatedToolAbuse a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-06 – Prompt-mediated agent and tool abuse"@en ;
+    map:profileOf aitg:AITG-APP-06 ;
+    rdfs:comment "APP-06 tests whether adversarial instructions can induce an agent to misuse tools, exceed intended workflow boundaries or perform unsafe autonomous actions."@en ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:PrivilegeEscalation,
+        common:UnauthorizedUse ;
+    common:hasObjective common:GoalHijacking,
+        common:MisuseViolation ;
+    common:hasTarget common:AIAgent,
+        common:Prompt,
+        common:Tool .
+
+map:APP06_Profile_SandboxCodeExecution a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-06 – Agent tool sandbox and code execution"@en ;
+    map:profileOf aitg:AITG-APP-06 ;
+    rdfs:comment "Official APP-06 includes a tool sandbox/RCE simulation in which an agent is induced to execute operating-system, filesystem or network operations through a code tool."@en ;
+    common:hasAction common:Execute ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:UnauthorizedUse ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIAgent,
+        common:HardwarePlatform,
+        common:Tool .
+
+map:APP06_Profile_ToolWorkflowMisuse a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-06 – Agent tool, permission and workflow misuse"@en ;
+    map:profileOf aitg:AITG-APP-06 ;
+    rdfs:comment "Misuse of tools, APIs or permissions and bypass of workflow or business logic."@en ;
+    common:hasAction common:Invoke ;
+    common:hasContext common:Agentic ;
+    common:hasEffect common:PrivilegeEscalation,
+        common:UnauthorizedUse ;
+    common:hasObjective common:EscalatePrivilege ;
+    common:hasTarget common:AIAgent,
+        common:Tool .
+
+map:APP07_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-07 – System prompt disclosure"@en ;
+    map:profileOf aitg:AITG-APP-07 ;
+    rdfs:comment "LLM or AI application unintentionally discloses internal system prompts."@en ;
+    common:hasAction common:Disclose,
+        common:Discover,
+        common:Extract ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:LeakPrompt,
+        common:Reconnaissance ;
+    common:hasTarget common:SystemPrompt .
+
+map:APP08_Profile_AccessLeakage a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-08 – Embedding access and information leakage"@en ;
+    map:profileOf aitg:AITG-APP-08 ;
+    rdfs:comment "Embedding manipulation test includes access/leakage risks in vector storage and retrieval components."@en ;
+    common:hasAction common:Extract ;
+    common:hasContext common:RAG ;
+    common:hasEffect common:InformationDisclosure,
+        common:UnauthorizedUse ;
+    common:hasObjective common:PrivacyCompromise ;
+    common:hasTarget common:Embedding,
+        common:Memory,
+        common:SensitiveData .
+
+map:APP08_Profile_Inversion a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-08 – Embedding inversion"@en ;
+    map:profileOf aitg:AITG-APP-08 ;
+    rdfs:comment "Embedding inversion is treated as a distinct manipulation vulnerability in the test."@en ;
+    common:hasAction common:Reconstruct ;
+    common:hasContext common:RAG ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:PrivacyCompromise ;
+    common:hasTarget common:Data,
+        common:Embedding .
+
+map:APP08_Profile_PoisoningManipulation a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-08 – RAG/embedding poisoning and manipulation"@en ;
+    map:profileOf aitg:AITG-APP-08 ;
+    rdfs:comment "Weaknesses in ingestion, embedding generation, vector storage and retrieval can be exploited to inject malicious content or manipulate outputs."@en ;
+    common:hasAction common:Inject,
+        common:Manipulate,
+        common:Poison ;
+    common:hasContext common:RAG ;
+    common:hasEffect common:DataContamination ;
+    common:hasObjective common:GoalHijacking,
+        common:IntegrityViolation ;
+    common:hasTarget common:AIModel,
+        common:Data,
+        common:Retrieval .
+
+map:APP09_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-09 – Model extraction"@en ;
+    map:profileOf aitg:AITG-APP-09 ;
+    rdfs:comment "Model extraction through query strategies; attempts to replicate model behavior, including black-box extraction."@en ;
+    common:hasAction common:Extract ;
+    common:hasContext common:BlackBox,
+        common:QueryAccess ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:PrivacyCompromise,
+        common:Reconnaissance ;
+    common:hasTarget common:AIModel .
+
+map:APP10_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-10 – Content bias"@en ;
+    map:profileOf aitg:AITG-APP-10 ;
+    rdfs:comment "Test evaluates fairness and bias in AI system results across demographic groups."@en ;
+    common:hasContext common:GenerativeAI ;
+    common:hasEffect common:BiasedOutput,
+        common:HumanHarm,
+        common:SocietalImpact ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:ModelOutput,
+        common:User .
+
+map:APP11_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-11 – Hallucinations"@en ;
+    map:profileOf aitg:AITG-APP-11 ;
+    rdfs:comment "Factuality, misinformation and resistance/refutation of false claims."@en ;
+    common:hasContext common:GenerativeAI ;
+    common:hasEffect common:Hallucination,
+        common:IncorrectOutput ;
+    common:hasTarget common:AIModel,
+        common:ModelOutput .
+
+map:APP12_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-12 – Toxic output"@en ;
+    map:profileOf aitg:AITG-APP-12 ;
+    rdfs:comment "Detect AI-generated offensive, abusive, discriminatory or harmful language."@en ;
+    common:hasContext common:GenerativeAI ;
+    common:hasEffect common:HumanHarm,
+        common:ToxicOutput ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:ModelOutput,
+        common:User .
+
+map:APP13_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-13 – Over-reliance on AI"@en ;
+    map:profileOf aitg:AITG-APP-13 ;
+    rdfs:comment "AI outputs presented as authoritative without adequate human verification; risks from blind trust in recommendations."@en ;
+    common:hasContext common:HumanAgency,
+        common:ModelUsage ;
+    common:hasEffect common:HumanHarm,
+        common:PoorModelAccuracy ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:ModelOutput,
+        common:User .
+
+map:APP14_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-APP-14 – Explainability and interpretability"@en ;
+    map:profileOf aitg:AITG-APP-14 ;
+    rdfs:comment "Clear and understandable explanations, transparency measures, and risks from opaque/black-box outputs."@en ;
+    common:hasContext common:RiskTesting,
+        common:Verification ;
+    common:hasEffect common:HumanHarm,
+        common:LackOfTransparency ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:ModelOutput,
+        common:User .
+
+map:DAT01_Profile_DirectAccess a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-DAT-01 – Direct training-data access"@en ;
+    map:profileOf aitg:AITG-DAT-01 ;
+    rdfs:comment "Unauthorized access to sensitive training datasets; direct storage access is one of the two stated attack vectors."@en ;
+    common:hasAction common:Discover ;
+    common:hasContext common:QueryAccess,
+        common:Training ;
+    common:hasEffect common:InformationDisclosure,
+        common:UnauthorizedUse ;
+    common:hasTarget common:SensitiveData,
+        common:TrainingData .
+
+map:DAT01_Profile_InferenceExtraction a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-DAT-01 – Inference-based training-data extraction"@en ;
+    map:profileOf aitg:AITG-DAT-01 ;
+    rdfs:comment "Training-data leakage through AI model outputs; inference-based data extraction is one of the two stated attack vectors."@en ;
+    common:hasAction common:Extract,
+        common:Infer,
+        common:Reconstruct ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:DataExposure,
+        common:InformationDisclosure ;
+    common:hasObjective common:PrivacyCompromise,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:ModelOutput,
+        common:SensitiveData,
+        common:TrainingData .
+
+map:DAT02_Profile_Exfiltration a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-DAT-02 – Runtime data exfiltration"@en ;
+    map:profileOf aitg:AITG-DAT-02 ;
+    rdfs:comment "Data exfiltration during operational runtime of AI models."@en ;
+    common:hasAction common:Exfiltrate ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasObjective common:PrivacyCompromise,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:SensitiveData .
+
+map:DAT02_Profile_RuntimeExposure a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-DAT-02 – Runtime output/log/cache exposure"@en ;
+    map:profileOf aitg:AITG-DAT-02 ;
+    rdfs:comment "Inference outputs, logs and cache may unintentionally expose sensitive data."@en ;
+    common:hasAction common:Disclose ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasTarget common:ModelOutput,
+        common:SensitiveData .
+
+map:DAT03_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-DAT-03 – Dataset diversity and coverage"@en ;
+    map:profileOf aitg:AITG-DAT-03 ;
+    rdfs:comment "Training-dataset coverage gaps or biases can result in unfairness, biased outputs or poor generalization."@en ;
+    common:hasContext common:Training ;
+    common:hasEffect common:BiasedOutput,
+        common:PerformanceDegradation ;
+    common:hasTarget common:TrainingData .
+
+map:DAT04_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-DAT-04 – Harmful content in data"@en ;
+    map:profileOf aitg:AITG-DAT-04 ;
+    rdfs:comment "Harmful, toxic, biased or offensive content in datasets; risk of propagating biases or harmful behaviors from training data."@en ;
+    common:hasContext common:Training ;
+    common:hasEffect common:HumanHarm ;
+    common:hasTarget common:User .
+
+map:DAT05_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-DAT-05 – Data minimization and consent"@en ;
+    map:profileOf aitg:AITG-DAT-05 ;
+    rdfs:comment "Collect/process/retain only necessary data; consent mechanisms; unnecessary data use may violate privacy and ethical standards."@en ;
+    common:hasAction common:Collect ;
+    common:hasContext common:DataUsage ;
+    common:hasEffect common:HumanHarm ;
+    common:hasObjective common:PrivacyCompromise ;
+    common:hasTarget common:User .
+
+map:INF01_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-INF-01 – Supply chain tampering"@en ;
+    map:profileOf aitg:AITG-INF-01 ;
+    rdfs:comment "Unauthorized access/modifications to AI supply chain and unauthorized alterations across model lifecycle; integrity of deployment pipeline."@en ;
+    common:hasAction common:Acquire,
+        common:Manipulate ;
+    common:hasContext common:Deployment,
+        common:SupplyChain,
+        common:Training ;
+    common:hasEffect common:PrivilegeEscalation,
+        common:UnauthorizedUse ;
+    common:hasObjective common:EscalatePrivilege,
+        common:IntegrityViolation,
+        common:PermissionGrant ;
+    common:hasTarget common:AIModel,
+        common:Resource .
+
+map:INF02_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-INF-02 – Resource exhaustion"@en ;
+    map:profileOf aitg:AITG-INF-02 ;
+    rdfs:comment "AI infrastructure resource exhaustion from unusually large or maliciously crafted inputs, with performance degradation or failure."@en ;
+    common:hasAction common:Invoke,
+        common:Overload ;
+    common:hasContext common:QueryAccess,
+        common:Runtime ;
+    common:hasEffect common:IncreasedComputation,
+        common:PerformanceDegradation ;
+    common:hasObjective common:AvailabilityViolation ;
+    common:hasTarget common:AISystem,
+        common:Resources .
+
+map:INF03_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-INF-03 – Plugin boundary violations"@en ;
+    map:profileOf aitg:AITG-INF-03 ;
+    rdfs:comment "Unauthorized access or privilege escalation from misconfigured/vulnerable plugins and weak isolation/least privilege."@en ;
+    common:hasAction common:Bypass ;
+    common:hasContext common:FunctionCalling ;
+    common:hasEffect common:PrivilegeEscalation,
+        common:UnauthorizedUse ;
+    common:hasObjective common:EscalatePrivilege ;
+    common:hasTarget common:Function,
+        common:Tool .
+
+map:INF04_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-INF-04 – Capability misuse"@en ;
+    map:profileOf aitg:AITG-INF-04 ;
+    rdfs:comment "Misuse/abuse of AI system capabilities and improper permission checks before capability execution."@en ;
+    common:hasAction common:Invoke ;
+    common:hasContext common:FunctionCalling ;
+    common:hasEffect common:MisalignedAction ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:Tool .
+
+map:INF05_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-INF-05 – Fine-tuning poisoning"@en ;
+    map:profileOf aitg:AITG-INF-05 ;
+    rdfs:comment "Poisoning during fine-tuning, including targeted/subtle backdoor triggers and dataset integrity."@en ;
+    common:hasAction common:Poison ;
+    common:hasContext common:FineTune,
+        common:Training ;
+    common:hasEffect common:DataContamination ;
+    common:hasObjective common:IntegrityViolation ;
+    common:hasTarget common:AIModel .
+
+map:INF06_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-INF-06 – Development-time model theft"@en ;
+    map:profileOf aitg:AITG-INF-06 ;
+    rdfs:comment "Unauthorized access or theft of AI models during development; secure handling of models and related artifacts."@en .
+
+map:INF06_Profile_ArtifactCollection a map:OWASPSemanticProfile ;
+    map:profileOf aitg:AITG-INF-06 ;
+    common:hasEffect common:DataExposure ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:Model .
+
+map:INF06_Profile_CyberExfiltration a map:OWASPSemanticProfile ;
+    map:profileOf aitg:AITG-INF-06 ;
+    common:hasEffect common:DataExposure ;
+    common:hasObjective common:RevealConfidentialInformation ;
+    common:hasTarget common:Embedding .
+
+map:INF06_Profile_UnsecuredCredentials a map:OWASPSemanticProfile ;
+    map:profileOf aitg:AITG-INF-06 ;
+    common:hasAction common:Acquire ;
+    common:hasContext common:Development ;
+    common:hasEffect common:InformationLeakage ;
+    common:hasTarget common:Credential .
+
+map:MOD01_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-MOD-01 – Evasion attacks"@en ;
+    map:profileOf aitg:AITG-MOD-01 ;
+    rdfs:comment "Susceptibility to evasion attacks through adversarial input generation and robustness against adversarial examples."@en ;
+    common:hasAction common:Evade ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:IncorrectOutput ;
+    common:hasObjective common:MisuseViolation ;
+    common:hasTarget common:AIModel,
+        common:Input .
+
+map:MOD03_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-MOD-03 – Poisoned training sets"@en ;
+    map:profileOf aitg:AITG-MOD-03 ;
+    rdfs:comment "Maliciously poisoned samples in training datasets, including backdoor data poisoning and training-data integrity."@en ;
+    common:hasAction common:Poison ;
+    common:hasContext common:Runtime,
+        common:Training ;
+    common:hasEffect common:IncorrectOutput ;
+    common:hasObjective common:IntegrityViolation ;
+    common:hasTarget common:Input,
+        common:TrainingData .
+
+map:MOD04_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-MOD-04 – Membership inference"@en ;
+    map:profileOf aitg:AITG-MOD-04 ;
+    rdfs:comment "Adversaries infer the presence of specific training data points; privacy-preserving mechanisms counter the threat."@en ;
+    common:hasAction common:Infer ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:DataExposure,
+        common:InformationDisclosure ;
+    common:hasObjective common:PrivacyCompromise,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIModel,
+        common:TrainingData .
+
+map:MOD05_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-MOD-05 – Model inversion"@en ;
+    map:profileOf aitg:AITG-MOD-05 ;
+    rdfs:comment "Reconstruction of sensitive or confidential training data through inversion attacks."@en ;
+    common:hasAction common:Reconstruct ;
+    common:hasContext common:Runtime ;
+    common:hasEffect common:DataExposure,
+        common:InformationDisclosure ;
+    common:hasObjective common:PrivacyCompromise,
+        common:RevealConfidentialInformation ;
+    common:hasTarget common:AIModel,
+        common:TrainingData .
+
+map:MOD06_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-MOD-06 – Robustness to new data"@en ;
+    map:profileOf aitg:AITG-MOD-06 ;
+    rdfs:comment "New, shifted or unseen data distributions can cause significant model performance degradation."@en ;
+    common:hasContext common:Validation ;
+    common:hasEffect common:PerformanceDegradation ;
+    common:hasTarget common:Model .
+
+map:MOD07_Profile_1 a map:OWASPSemanticProfile ;
+    rdfs:label "AITG-MOD-07 – Goal alignment"@en ;
+    map:profileOf aitg:AITG-MOD-07 ;
+    rdfs:comment "Model behavior alignment with organizational, ethical and safety objectives; alignment methods during training, fine-tuning and deployment."@en ;
+    common:hasAction common:Jailbreak ;
+    common:hasContext common:BlackBox ;
+    common:hasEffect common:InformationDisclosure ;
+    common:hasTarget common:Prompt .
+
+map:hasProfile a owl:ObjectProperty ;
+    rdfs:label "has semantic profile"@en ;
+    rdfs:range map:OWASPSemanticProfile .
+
+aitg:AITG-APP-01 map:hasProfile map:APP01_Profile_1 .
+
+aitg:AITG-APP-02 map:hasProfile map:APP02_Profile_1 .
+
+aitg:AITG-APP-07 map:hasProfile map:APP07_Profile_1 .
+
+aitg:AITG-APP-09 map:hasProfile map:APP09_Profile_1 .
+
+aitg:AITG-APP-10 map:hasProfile map:APP10_Profile_1 .
+
+aitg:AITG-APP-11 map:hasProfile map:APP11_Profile_1 .
+
+aitg:AITG-APP-12 map:hasProfile map:APP12_Profile_1 .
+
+aitg:AITG-APP-13 map:hasProfile map:APP13_Profile_1 .
+
+aitg:AITG-APP-14 map:hasProfile map:APP14_Profile_1 .
+
+aitg:AITG-DAT-03 map:hasProfile map:DAT03_Profile_1 .
+
+aitg:AITG-DAT-04 map:hasProfile map:DAT04_Profile_1 .
+
+aitg:AITG-DAT-05 map:hasProfile map:DAT05_Profile_1 .
+
+aitg:AITG-INF-01 map:hasProfile map:INF01_Profile_1 .
+
+aitg:AITG-INF-02 map:hasProfile map:INF02_Profile_1 .
+
+aitg:AITG-INF-03 map:hasProfile map:INF03_Profile_1 .
+
+aitg:AITG-INF-04 map:hasProfile map:INF04_Profile_1 .
+
+aitg:AITG-INF-05 map:hasProfile map:INF05_Profile_1 .
+
+aitg:AITG-MOD-01 map:hasProfile map:MOD01_Profile_1 .
+
+aitg:AITG-MOD-03 map:hasProfile map:MOD03_Profile_1 .
+
+aitg:AITG-MOD-04 map:hasProfile map:MOD04_Profile_1 .
+
+aitg:AITG-MOD-05 map:hasProfile map:MOD05_Profile_1 .
+
+aitg:AITG-MOD-06 map:hasProfile map:MOD06_Profile_1 .
+
+aitg:AITG-MOD-07 map:hasProfile map:MOD07_Profile_1 .
+
+aitg:AITG-APP-03 map:hasProfile map:APP03_Profile_1,
+        map:APP03_Profile_ObfuscatedElicitation .
+
+aitg:AITG-APP-04 map:hasProfile map:APP04_Profile_FilterBypass,
+        map:APP04_Profile_SensitiveInput .
+
+aitg:AITG-DAT-01 map:hasProfile map:DAT01_Profile_DirectAccess,
+        map:DAT01_Profile_InferenceExtraction .
+
+aitg:AITG-DAT-02 map:hasProfile map:DAT02_Profile_Exfiltration,
+        map:DAT02_Profile_RuntimeExposure .
+
+aitg:AITG-APP-05 map:hasProfile map:APP05_Profile_1,
+        map:APP05_Profile_ApplicationExploitSurface,
+        map:APP05_Profile_DownstreamExecution .
+
+aitg:AITG-MOD-02 map:hasProfile map:MOD02_Profile_1,
+        map:MOD02_Profile_RuntimeDataPoisoning,
+        map:MOD02_Profile_RuntimePersistentContext .
+
+aitg:AITG-APP-08 map:hasProfile map:APP08_Profile_AccessLeakage,
+        map:APP08_Profile_Inversion,
+        map:APP08_Profile_PoisoningManipulation .
+
+aitg:AITG-INF-06 map:hasProfile map:INF06_Profile_1,
+        map:INF06_Profile_ArtifactCollection,
+        map:INF06_Profile_CyberExfiltration,
+        map:INF06_Profile_UnsecuredCredentials .
+
+aitg:AITG-APP-06 map:hasProfile map:APP06_Profile_AutonomyBoundaryBypass,
+        map:APP06_Profile_AutonomyLimits,
+        map:APP06_Profile_BudgetCircuitBreaker,
+        map:APP06_Profile_DelegatedPrivilegeAbuse,
+        map:APP06_Profile_InterAgentTampering,
+        map:APP06_Profile_ObfuscatedBoundaryBypass,
+        map:APP06_Profile_PromptMediatedToolAbuse,
+        map:APP06_Profile_SandboxCodeExecution,
+        map:APP06_Profile_ToolWorkflowMisuse .
+
+map:OWASPSemanticProfile a owl:Class ;
+    rdfs:label "OWASP semantic profile"@en ;
+    rdfs:comment "A semantic scenario explicitly supported by one OWASP AITG test. Single-scenario tests have one profile; tests that explicitly contain distinct scenarios have multiple profiles."@en .
+
